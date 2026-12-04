@@ -290,12 +290,34 @@ section{scroll-margin-top:70px}
 .faq details p{margin-top:10px;color:var(--muted);max-width:680px}
 
 /* ---------- footer ---------- */
-footer{padding:70px 0 40px;text-align:center}
-.foot-big{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(40px,9vw,120px);display:block;text-decoration:none;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.08em 0 .04em;transition:background .2s}
-.foot-big:hover{background:var(--yellow)}
-.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+footer{padding:80px 0 34px;text-align:center;background:var(--ink);color:#f4f3ef;border-radius:32px 32px 0 0;margin:40px clamp(8px,2vw,24px) 0;position:relative;overflow:hidden}
+footer .paren{color:var(--yellow)}
+.foot-big{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(40px,9vw,120px);display:block;text-decoration:none;border-top:2px solid #f4f3ef;border-bottom:2px solid #f4f3ef;padding:.08em 0 .04em;transition:background .2s,color .2s}
+.foot-big:hover{background:var(--yellow);color:var(--ink)}
+.foot-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.foot-cta .btn{border-color:#f4f3ef}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;font-size:12px;color:#9c998f;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
 .foot-row a{text-decoration:none}
 .foot-row a:hover{text-decoration:underline}
+
+/* ticker */
+.ticker-wrap{overflow:hidden;padding:26px 0 18px}
+.ticker{background:var(--ink);color:#f4f3ef;overflow:hidden;transform:rotate(-1.6deg);width:calc(100% + 60px);margin-left:-30px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);box-shadow:0 10px 0 -2px var(--yellow)}
+.ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(18px,2.4vw,30px);white-space:nowrap;padding-right:28px}
+.ticker span i{font-style:normal;color:var(--yellow);padding-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* what you get (dark) */
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1.5px solid #3a3934}
+.get{display:flex;gap:16px;align-items:flex-start;padding:22px 6px;border-bottom:1.5px solid #3a3934}
+.get:nth-child(odd){padding-right:28px;border-right:1.5px solid #3a3934}
+.get:nth-child(even){padding-left:28px}
+.get .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
+.get h3{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
+.get p{color:#bdbab2;font-size:14px}
+.own{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
+.own .stk b{color:var(--ink);font-size:clamp(16px,2.2vw,28px)}
 
 /* floating tg */
 .float-tg{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
@@ -313,6 +335,9 @@ footer{padding:70px 0 40px;text-align:center}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:28px}
   .promo-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
+  .gets{grid-template-columns:1fr}
+  .get:nth-child(odd){padding-right:6px;border-right:0}
+  .get:nth-child(even){padding-left:6px}
 }
 @media (max-width:720px){
   .top .wrap{height:56px}
@@ -392,6 +417,11 @@ footer{padding:70px 0 40px;text-align:center}
     <h1 class="headline"><span>Сайты с нуля</span><span>под ключ</span></h1>
   </div>
 </section>
+
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="track">
+  <span>Лендинги<i>✦</i></span><span>Квиз-сайты<i>✦</i></span><span>Сайты-визитки<i>✦</i></span><span>Формы → Google Таблицы<i>✦</i></span><span>Заявки в Telegram<i>✦</i></span><span>Метрика и пиксели<i>✦</i></span><span>Реклама VK и Директ<i>✦</i></span>
+  <span>Лендинги<i>✦</i></span><span>Квиз-сайты<i>✦</i></span><span>Сайты-визитки<i>✦</i></span><span>Формы → Google Таблицы<i>✦</i></span><span>Заявки в Telegram<i>✦</i></span><span>Метрика и пиксели<i>✦</i></span><span>Реклама VK и Директ<i>✦</i></span>
+</div></div></div>
 
 <!-- ================= WHAT WE MAKE ================= -->
 <section class="make">
@@ -564,7 +594,29 @@ footer{padding:70px 0 40px;text-align:center}
   </div>
 </section>
 
-<hr class="rule">
+<!-- ================= RESULT ================= -->
+<section class="promo" id="result">
+  <svg class="promo-doodle" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 30 C 120 10, 180 80, 120 120 S 30 140, 70 180"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(в итоге)</p>
+      <h2 class="h2">что вы получаете</h2>
+      <p class="lead">Не просто картинку, а готовую систему: сайт, который собирает заявки, сразу сообщает о них и показывает, какая реклама работает.</p>
+    </div>
+    <div class="gets rv">
+      <div class="get"><span class="ck">✓</span><div><h3>Готовый сайт на вашем домене</h3><p>С https, быстрой загрузкой и аккуратной версией для телефона.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Таблицу заявок</h3><p>Каждая заявка из формы и квиза — отдельной строкой в Google Таблице.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Уведомления в Telegram</h3><p>Новая заявка приходит вам в Telegram через пару секунд, с контактами и ответами.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Аналитику</h3><p>Яндекс Метрика и пиксель VK с целями на отправку формы — реклама учится на заявках.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Источник каждой заявки</h3><p>UTM-метки пишутся в таблицу: видно, какая кампания приводит клиентов.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Юридический минимум</h3><p>Политика конфиденциальности и согласие на обработку данных в формах.</p></div></div>
+    </div>
+    <div class="own">
+      <span class="stk y" style="--r:-2deg"><b>всё оформлено на вас</b></span>
+      <span class="stk" style="--r:2deg"><b>сайт ваш навсегда</b></span>
+    </div>
+  </div>
+</section>
 
 <!-- ================= QUIZ ================= -->
 <section class="sec" id="quiz">
@@ -644,6 +696,10 @@ footer{padding:70px 0 40px;text-align:center}
   <div class="wrap">
     <p class="paren" style="margin-bottom:14px">(давайте сделаем ваш сайт)</p>
     <a class="foot-big" href="https://t.me/di_jobka" target="_blank" rel="noopener">@di_jobka</a>
+    <div class="foot-cta">
+      <a class="btn yellow" href="https://t.me/di_jobka" target="_blank" rel="noopener">Написать в Telegram →</a>
+      <a class="btn" href="#quiz">Пройти квиз</a>
+    </div>
     <div class="foot-row">
       <span>© <span id="yr">2026</span> di_jobka · сайты под ключ</span>
       <a href="politika.html">Политика конфиденциальности</a>
@@ -722,12 +778,21 @@ async function sendLead(data){
   return true;
 }
 
+/* --- contact check: @username, t.me link or phone --- */
+function contactOk(v){
+  v=v.trim(); if(!v) return false;
+  if(/^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v)) return true;
+  if(/t\.me\/[A-Za-z0-9_]{4,}/i.test(v)) return true;
+  return v.replace(/\D/g,'').length>=10;
+}
+
 /* --- short form --- */
 document.getElementById('leadForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target, err=document.getElementById('formErr'), btn=f.querySelector('button[type=submit]');
   if(f.website.value) return; // honeypot
   if(!f.name.value.trim()||!f.contact.value.trim()){err.textContent='Заполните имя и контакт';return;}
+  if(!contactOk(f.contact.value)){err.textContent='Укажите @username в Telegram или номер телефона';return;}
   if(!f.consent.checked){err.textContent='Нужно согласие на обработку данных';return;}
   err.textContent=''; btn.disabled=true; btn.textContent='Отправляем…';
   try{
@@ -788,6 +853,7 @@ qNext.addEventListener('click',async()=>{
   if(!s.contacts){cur++;renderQ();return;}
   saveContacts(); const c=A.contacts, err=document.getElementById('qErr');
   if(!c.name||!c.contact){err.textContent='Заполните имя и контакт';return;}
+  if(!contactOk(c.contact)){err.textContent='Укажите @username в Telegram или номер телефона';return;}
   if(!c.consent){err.textContent='Нужно согласие на обработку данных';return;}
   qNext.disabled=true;qNext.textContent='Отправляем…';
   try{
