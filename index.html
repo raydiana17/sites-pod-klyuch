@@ -76,7 +76,10 @@ img,svg{display:block;max-width:100%}
 .headline span:first-child{margin-left:-2%;margin-right:-2%}
 
 /* what we make + stickers */
-.make{padding:56px 0 30px;text-align:center}
+.make{padding:70px 0 56px;text-align:center;background:var(--ink);color:#f4f3ef;border-radius:32px;margin:0 clamp(8px,2vw,24px)}
+.make .paren{color:var(--yellow)}
+.make .stk b,.make .stk small{color:var(--ink);border-color:#f4f3ef}
+.make .sub-note{color:#bdbab2}
 .paren{font-family:var(--hand);font-size:clamp(22px,2.4vw,30px);letter-spacing:.04em;line-height:1}
 .h2{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(34px,5.4vw,66px);margin-top:4px}
 .stickers{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 6px;max-width:980px;margin:44px auto 0}
@@ -336,10 +339,10 @@ footer .paren{color:var(--yellow)}
 
 /* ticker */
 .ticker-wrap{overflow:hidden;padding:26px 0 18px}
-.ticker{background:var(--ink);color:#f4f3ef;overflow:hidden;transform:rotate(-1.6deg);width:calc(100% + 60px);margin-left:-30px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);box-shadow:0 10px 0 -2px var(--yellow)}
+.ticker{background:var(--yellow);color:var(--ink);overflow:hidden;transform:rotate(-1.6deg);width:calc(100% + 60px);margin-left:-30px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
 .ticker span{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(18px,2.4vw,30px);white-space:nowrap;padding-right:28px}
-.ticker span i{font-style:normal;color:var(--yellow);padding-left:28px}
+.ticker span i{font-style:normal;color:var(--ink);padding-left:28px}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* what you get (dark) */
@@ -350,8 +353,24 @@ footer .paren{color:var(--yellow)}
 .get .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
 .get h3{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
 .get p{color:#bdbab2;font-size:14px}
-.own{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
+.promo-in{margin-top:64px;text-align:center}
+.promo-in .lead{max-width:620px;margin:12px auto 30px;color:#bdbab2}
+.promo-in .promo-grid{text-align:left}
+.promo-h{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(30px,4.4vw,54px);margin-top:4px}
+.own{margin-top:44px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
 .own .stk b{color:var(--ink);font-size:clamp(16px,2.2vw,28px)}
+
+/* custom cursor: mascot arrow, turns yellow and squints over anything clickable */
+@media (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='38' viewBox='0 0 30 38'%3E%3Cpath d='M4 3 L4 30 L11 24 L15.5 34 L20.5 31.8 L16 22 L25 22 Z' fill='%23111' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%23fff'/%3E%3Ccircle cx='15' cy='17.6' r='2.6' fill='%23fff'/%3E%3Ccircle cx='9.6' cy='16.3' r='1.2' fill='%23111'/%3E%3Ccircle cx='15.6' cy='17.9' r='1.2' fill='%23111'/%3E%3C/svg%3E") 4 3,auto}
+  a,button,summary,label,.opt,.chip,.want,.car-btn,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='38' viewBox='0 0 30 38'%3E%3Cpath d='M4 3 L4 30 L11 24 L15.5 34 L20.5 31.8 L16 22 L25 22 Z' fill='%23ffd21f' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7.5 15.5 q1.5 -2 3 0 M13.5 17 q1.5 -2 3 0' fill='none' stroke='%23111' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 4 3,pointer}
+  input,textarea{cursor:text}
+  .carousel{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='38' viewBox='0 0 30 38'%3E%3Cpath d='M4 3 L4 30 L11 24 L15.5 34 L20.5 31.8 L16 22 L25 22 Z' fill='%23111' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%23fff'/%3E%3Ccircle cx='15' cy='17.6' r='2.6' fill='%23fff'/%3E%3Ccircle cx='9.6' cy='16.3' r='1.2' fill='%23111'/%3E%3Ccircle cx='15.6' cy='17.9' r='1.2' fill='%23111'/%3E%3C/svg%3E") 4 3,grab}
+  .cur-glow{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,31,.55) 0,rgba(255,210,31,0) 70%);pointer-events:none;z-index:9999;transition:width .2s,height .2s,margin .2s,opacity .2s;opacity:0}
+  .cur-glow.on{opacity:1}
+  .cur-glow.big{width:90px;height:90px;margin:-45px 0 0 -45px}
+}
+@media (pointer:coarse){.cur-glow{display:none}}
 
 /* floating tg */
 .float-tg{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
@@ -414,8 +433,7 @@ footer .paren{color:var(--yellow)}
     </a>
     <nav class="nav" aria-label="Разделы">
       <a class="pill" href="#catalog">Каталог</a>
-      <a class="pill" href="#turnkey">Под ключ</a>
-      <a class="pill" href="#promo">Продвижение</a>
+      <a class="pill" href="#result">Что вы получаете</a>
       <a class="pill" href="#process">Процесс</a>
       <a class="pill" href="#quiz">Квиз</a>
     </nav>
@@ -594,51 +612,6 @@ footer .paren{color:var(--yellow)}
 
 <hr class="rule">
 
-<!-- ================= TURNKEY ================= -->
-<section class="sec" id="turnkey">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="paren">(под ключ)</p>
-      <h2 class="h2">всё берём на себя</h2>
-      <p class="lead">Вы приходите с задачей — уходите с работающим сайтом, на который уже идут заявки.</p>
-    </div>
-    <div class="keys rv">
-      <div class="key"><span class="n">01</span><h3>Структура и тексты</h3><p>Разбираемся в продукте и аудитории, пишем смыслы и продающие тексты.</p></div>
-      <div class="key"><span class="n">02</span><h3>Дизайн</h3><p>В любом стиле: из каталога, по вашему референсу или фирменному стилю.</p></div>
-      <div class="key"><span class="n">03</span><h3>Вёрстка с нуля</h3><p>Свой код без конструкторов: быстро грузится и аккуратно смотрится с телефона.</p></div>
-      <div class="key"><span class="n">04</span><h3>Формы и квизы</h3><p>Заявки сразу падают в Google Таблицу, а уведомление — вам в Telegram.</p></div>
-      <div class="key"><span class="n">05</span><h3>Домен и хостинг</h3><p>Поможем купить домен, подключим хостинг и https. Всё оформлено на вас.</p></div>
-      <div class="key"><span class="n">06</span><h3>Аналитика</h3><p>Яндекс Метрика, пиксель VK, цели на отправку формы и UTM-метки в каждой заявке.</p></div>
-      <div class="key"><span class="n">07</span><h3>Юридический минимум</h3><p>Политика конфиденциальности и согласие на обработку данных в каждой форме.</p></div>
-      <div class="key"><span class="n">08</span><h3>Запуск и правки</h3><p>Проверяем всё вживую, отправляем тестовые заявки, вносим правки после запуска.</p></div>
-    </div>
-    <p class="not">Не берём только <b>интернет-магазины с корзиной</b> — всё остальное делаем.</p>
-  </div>
-</section>
-
-<!-- ================= PROMO ================= -->
-<section class="promo" id="promo">
-  <svg class="promo-doodle" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 160 C 10 90, 90 40, 120 80 S 70 170, 140 150 S 190 60, 150 30"/></svg>
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="paren">(и даже)</p>
-      <h2 class="h2">продвижение</h2>
-      <p class="lead">Сайт — только половина дела. Настроим рекламу и доведём до заявок: сайт сразу собирается с целями, пикселями и метками, чтобы реклама училась на реальных лидах.</p>
-    </div>
-    <div class="promo-grid rv">
-      <div class="pcard"><div class="ic">VK</div><h3>VK Реклама</h3><p>Лид-формы, трафик на сайт, ретаргетинг, продвижение сообщества и постов.</p></div>
-      <div class="pcard"><div class="ic">Я</div><h3>Яндекс Директ</h3><p>Поиск и РСЯ, автостратегии на цели Метрики, оптимизация по заявкам.</p></div>
-      <div class="pcard"><div class="ic">TG</div><h3>Telegram Ads и посевы</h3><p>Официальная реклама в Telegram и закупка постов в тематических каналах.</p></div>
-    </div>
-    <div class="promo-band">
-      <span class="stk y" style="--r:-3deg"><b>цели и пиксели</b></span>
-      <span class="stk" style="--r:2deg"><b>utm в каждой заявке</b></span>
-      <span class="stk y" style="--r:-1deg"><b>отчёт по заявкам</b></span>
-      <span class="stk" style="--r:3deg"><b>a/b тесты</b></span>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PROCESS ================= -->
 <section class="sec" id="process">
   <div class="wrap">
@@ -667,6 +640,8 @@ footer .paren{color:var(--yellow)}
       <p class="lead">Не просто картинку, а готовую систему: сайт, который собирает заявки, сразу сообщает о них и показывает, какая реклама работает.</p>
     </div>
     <div class="gets rv">
+      <div class="get"><span class="ck">✓</span><div><h3>Продающие тексты и структура</h3><p>Разбираемся в продукте и аудитории, пишем смыслы и тексты, которые ведут к заявке.</p></div></div>
+      <div class="get"><span class="ck">✓</span><div><h3>Дизайн под ваш стиль</h3><p>Из каталога, по вашему референсу или фирменному стилю — без шаблонов.</p></div></div>
       <div class="get"><span class="ck">✓</span><div><h3>Готовый сайт на вашем домене</h3><p>С https и быстрой загрузкой — открывается сразу, без конструкторов и чужих логотипов.</p></div></div>
       <div class="get"><span class="ck">✓</span><div><h3>Адаптив под все экраны</h3><p>Сайт одинаково хорошо выглядит на телефонах, планшетах, ноутбуках и больших мониторах.</p></div></div>
       <div class="get"><span class="ck">✓</span><div><h3>Таблицу заявок</h3><p>Каждая заявка из формы и квиза — отдельной строкой в Google Таблице.</p></div></div>
@@ -675,6 +650,22 @@ footer .paren{color:var(--yellow)}
       <div class="get"><span class="ck">✓</span><div><h3>Источник каждой заявки</h3><p>UTM-метки пишутся в таблицу: видно, какая кампания приводит клиентов.</p></div></div>
       <div class="get"><span class="ck">✓</span><div><h3>Юридический минимум</h3><p>Политика конфиденциальности и согласие на обработку данных в формах.</p></div></div>
       <div class="get"><span class="ck">✓</span><div><h3>Правки после запуска</h3><p>Если после старта захочется что-то поменять — поправим.</p></div></div>
+    </div>
+    <div class="promo-in">
+      <p class="paren">(и даже)</p>
+      <h3 class="promo-h">продвижение</h3>
+      <p class="lead">Сайт сразу собран с целями, пикселями и метками — настроим рекламу и доведём до заявок, чтобы реклама училась на реальных лидах.</p>
+      <div class="promo-grid rv">
+      <div class="pcard"><div class="ic">VK</div><h3>VK Реклама</h3><p>Лид-формы, трафик на сайт, ретаргетинг, продвижение сообщества и постов.</p></div>
+      <div class="pcard"><div class="ic">Я</div><h3>Яндекс Директ</h3><p>Поиск и РСЯ, автостратегии на цели Метрики, оптимизация по заявкам.</p></div>
+      <div class="pcard"><div class="ic">TG</div><h3>Telegram Ads и посевы</h3><p>Официальная реклама в Telegram и закупка постов в тематических каналах.</p></div>
+    </div>
+    <div class="promo-band">
+      <span class="stk y" style="--r:-3deg"><b>цели и пиксели</b></span>
+      <span class="stk" style="--r:2deg"><b>utm в каждой заявке</b></span>
+      <span class="stk y" style="--r:-1deg"><b>отчёт по заявкам</b></span>
+      <span class="stk" style="--r:3deg"><b>a/b тесты</b></span>
+      </div>
     </div>
     <div class="own">
       <span class="stk y" style="--r:-2deg"><b>всё оформлено на вас</b></span>
@@ -773,6 +764,7 @@ footer .paren{color:var(--yellow)}
   </div>
 </footer>
 
+<div class="cur-glow" aria-hidden="true"></div>
 <a class="float-tg" href="https://t.me/di_jobka" target="_blank" rel="noopener" aria-label="Написать в Telegram">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 21 4l-3.2 16.2-5.6-4.2-2.9 2.8.4-4.6L18 7.6 8 13.4z" fill="#111"/></svg>
 </a>
@@ -808,6 +800,16 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       p.setAttribute('cy',(base[i].y+Math.sin(a)*5).toFixed(1));
     });
   },{passive:true});
+})();
+
+/* --- cursor glow follows the pointer, grows over clickable things --- */
+(function(){
+  if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const g=document.querySelector('.cur-glow'); let x=0,y=0,gx=0,gy=0;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;g.classList.add('on');
+    g.classList.toggle('big',!!e.target.closest('a,button,summary,label,.opt,.chip,.card'));},{passive:true});
+  document.addEventListener('pointerleave',()=>g.classList.remove('on'));
+  (function loop(){gx+=(x-gx)*.18;gy+=(y-gy)*.18;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop);})();
 })();
 
 /* --- reveal on scroll --- */
