@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>di_jobka — сайты и лендинги с нуля под ключ</title>
+<meta name="description" content="Делаем сайты и лендинги с нуля в любом дизайне: квизы, формы с заявками в Google Таблицу, домен, хостинг и запуск рекламы. Под ключ.">
+<meta property="og:title" content="di_jobka — сайты и лендинги под ключ">
+<meta property="og:description" content="Любой дизайн, формы и квизы, заявки в Google Таблицу и Telegram, и даже продвижение.">
+<meta name="theme-color" content="#f4f3ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 6 L14 54 L26 43 L34 60 L43 56 L35 39 L52 39 Z' fill='%23111' stroke='%23111' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='30' r='5' fill='%23fff'/%3E%3Ccircle cx='31' cy='33' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --paper:#f4f3ef; --ink:#111; --muted:#55534d; --line:#111; --yellow:#ffd21f; --yellow-d:#f2b705;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* crumpled paper: lit fractal noise + fine grain */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:900px 900px,220px 220px}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.hand{font-family:var(--hand);font-weight:500}
+.caps{text-transform:uppercase;font-weight:700;font-size:11px;letter-spacing:.04em;line-height:1.35}
+:focus-visible{outline:3px solid var(--yellow-d);outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:18px;height:22px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;background:transparent;transition:background .15s,color .15s;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.cta-pill{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.cta-pill:hover{transform:translateY(-1px) rotate(-1deg)}
+.burger{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(260px,330px) 1fr;align-items:center;gap:24px}
+.hero-left{align-self:center}
+.hero-right{justify-self:end;align-self:center}
+.frame{position:relative;aspect-ratio:1/1;width:100%}
+.frame .c{position:absolute;width:22px;height:22px;border:2px solid var(--ink)}
+.frame .c1{top:0;left:0;border-right:0;border-bottom:0}.frame .c2{top:0;right:0;border-left:0;border-bottom:0}
+.frame .c3{bottom:0;left:0;border-right:0;border-top:0}.frame .c4{bottom:0;right:0;border-left:0;border-top:0}
+.doodle{position:absolute;inset:-6% -18% -4% 4%;width:120%;height:auto;overflow:visible}
+.doodle path{fill:none;stroke:var(--yellow);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.2s .2s cubic-bezier(.6,.1,.3,1) forwards}
+.doodle .s{stroke-width:5;animation-delay:1.6s;stroke-dasharray:60;stroke-dashoffset:60;animation-duration:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mascot{position:absolute;left:50%;bottom:0;width:62%;transform:translateX(-46%);transform-origin:50% 100%;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-46%) rotate(-2deg)}50%{transform:translateX(-46%) rotate(2deg) translateY(-4px)}}
+.mascot .lid{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}94%,97%{transform:scaleY(1)}}
+.reel{display:block;width:168px;text-decoration:none;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform .2s}
+.reel:hover{transform:rotate(-2deg) scale(1.03)}
+.reel .mini{height:96px;position:relative;background:radial-gradient(120% 90% at 80% 10%,#6a2cff 0,transparent 55%),radial-gradient(90% 80% at 10% 100%,#00e0ff 0,transparent 55%),#0b0b16;color:#fff;padding:10px}
+.reel .mini b{display:block;font-family:var(--display);font-size:12px;line-height:1.05;letter-spacing:-.02em;margin-top:18px;max-width:80%}
+.reel .mini i{position:absolute;left:10px;top:10px;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.6)}
+.reel .mini em{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.05em}
+.reel .mini em::before{content:"▶ ";color:#00e0ff}
+.tagline{text-align:center;font-family:var(--hand);font-size:clamp(24px,3vw,36px);margin:22px 0 6px;letter-spacing:.02em}
+.headline{font-family:var(--display);font-weight:500;text-transform:uppercase;text-align:center;letter-spacing:-.035em;line-height:.92;font-size:clamp(38px,8.4vw,104px)}
+.headline span{display:block;border-bottom:2px solid var(--line);padding:0 0 .02em}
+.headline span:first-child{margin-left:-2%;margin-right:-2%}
+
+/* what we make + stickers */
+.make{padding:56px 0 30px;text-align:center}
+.paren{font-family:var(--hand);font-size:clamp(22px,2.4vw,30px);letter-spacing:.04em;line-height:1}
+.h2{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(34px,5.4vw,66px);margin-top:4px}
+.stickers{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 6px;max-width:980px;margin:44px auto 0}
+.stk{position:relative;display:inline-flex;margin-top:26px;transform:rotate(var(--r,0deg));transition:transform .2s}
+.stk:hover{transform:rotate(calc(var(--r,0deg) * -1)) scale(1.06);z-index:2}
+.stk b,.stk small{display:inline-block;background:#fff;border:2.5px solid var(--ink);font-family:var(--display);text-transform:uppercase;letter-spacing:-.03em;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.stk b{white-space:nowrap;font-weight:500;font-size:clamp(17px,2.5vw,32px);padding:.08em .38em .14em;border-radius:14px;line-height:1.05}
+.stk small{position:absolute;bottom:calc(100% - 5px);white-space:nowrap;left:8%;font-weight:500;font-size:clamp(13px,1.6vw,21px);padding:.06em .32em .1em;border-radius:10px;line-height:1.05;z-index:1;transform:rotate(-3deg)}
+.stk.y b{background:var(--yellow)}
+.seal{width:clamp(78px,9vw,104px);transform:rotate(12deg);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
+.cat-dot{position:absolute;left:-10px;top:-6px;width:44px}
+.sub-note{margin-top:46px}
+
+/* ---------- section base ---------- */
+section{scroll-margin-top:70px}
+.sec{padding:84px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head p.lead{max-width:600px;margin:14px auto 0;color:var(--muted);font-size:16px}
+.rule{border:0;border-top:2px solid var(--ink);margin:0}
+
+/* ---------- catalog ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-16px 0 34px}
+.chip{border:1.5px solid var(--ink);background:#fff;border-radius:99px;padding:7px 14px;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:all .15s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip:hover{transform:rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
+.card[hidden]{display:none}
+.card .info{padding:14px 16px 16px;border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.03em;line-height:1.1}
+.card p{font-size:13px;color:var(--muted)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:8px}
+.card .tg{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.want{border:0;background:var(--yellow);border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;font:800 11px var(--body);text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.want:hover{background:var(--ink);color:var(--yellow)}
+.catalog-note{text-align:center;margin-top:36px;font-family:var(--hand);font-size:28px}
+.catalog-note a{background:var(--yellow);padding:0 .25em;text-decoration:none;border-radius:4px}
+
+/* mock previews — every one is its own mini design */
+.mock{position:relative;aspect-ratio:16/10;overflow:hidden;padding:12px 14px;font-size:10px;isolation:isolate}
+.mock .nv{display:flex;gap:5px;align-items:center}
+.mock .nv i{display:block;height:4px;width:22px;border-radius:2px;background:currentColor;opacity:.5}
+.mock .nv i:first-child{width:30px;opacity:1}
+.mock .nv i:last-child{margin-left:auto}
+.mock .t{position:relative;margin-top:14px;line-height:.95}
+.mock .bt{position:absolute;left:14px;bottom:14px;padding:4px 9px;font-weight:800;font-size:8px;text-transform:uppercase;letter-spacing:.05em}
+/* 1 paper brutal */
+.m-paper{background:#efeee9;color:#111}
+.m-paper .t{font:500 20px/0.95 var(--display);text-transform:uppercase;letter-spacing:-.04em;text-align:center;border-bottom:1.5px solid #111;margin-top:30px}
+.m-paper .t+.t{margin-top:0}
+.m-paper .d{position:absolute;left:38%;top:6px;width:60px;height:50px;border:4px solid var(--yellow);border-radius:50% 40% 55% 45%;transform:rotate(20deg);z-index:-1}
+.m-paper .bt{background:#111;color:#fff;border-radius:99px;left:50%;transform:translateX(-50%)}
+/* 2 minimal */
+.m-min{background:#fff;color:#1a1a1a}
+.m-min .t{font:300 22px/1.05 var(--body);letter-spacing:-.04em;margin-top:22px;max-width:65%}
+.m-min .t b{font-weight:700}
+.m-min .o{position:absolute;right:14px;bottom:14px;width:34%;aspect-ratio:1;background:#eef0f3;border-radius:6px}
+.m-min .bt{border:1px solid #1a1a1a;color:#1a1a1a;border-radius:2px;font-weight:600}
+/* 3 luxury */
+.m-lux{background:#0e0d0b;color:#d9bf7d}
+.m-lux .t{font:500 24px/1 "Playfair Display",Georgia,serif;font-style:italic;text-align:center;color:#f2e6c9;margin-top:22px}
+.m-lux .t small{display:block;font:600 7px var(--body);letter-spacing:.4em;color:#d9bf7d;font-style:normal;margin-bottom:6px}
+.m-lux .ln{position:absolute;left:50%;bottom:34px;width:40px;height:1px;background:#d9bf7d;transform:translateX(-50%)}
+.m-lux .bt{border:1px solid #d9bf7d;color:#d9bf7d;left:50%;transform:translateX(-50%);letter-spacing:.25em;font-weight:600}
+/* 4 neon tech */
+.m-neon{background:#07071a;color:#fff}
+.m-neon::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 20%,#7b2cff 0,transparent 60%),radial-gradient(50% 60% at 20% 100%,#00d9ff 0,transparent 60%);opacity:.85}
+.m-neon::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:16px 16px}
+.m-neon .t{font:600 19px/1 var(--display);letter-spacing:-.03em;max-width:75%}
+.m-neon .t em{font-style:normal;background:linear-gradient(90deg,#00e5ff,#b26bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-neon .bt{background:linear-gradient(90deg,#00e5ff,#b26bff);color:#07071a;border-radius:6px;box-shadow:0 0 14px #7b2cff}
+/* 5 y2k */
+.m-y2k{background:linear-gradient(160deg,#ff9ff3,#c9f7ff 55%,#e8ff5a);color:#1b0b3a}
+.m-y2k .t{font:600 22px/0.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px #1b0b3a;margin-top:18px}
+.m-y2k .t b{color:#1b0b3a;-webkit-text-stroke:0}
+.m-y2k .star{position:absolute;right:16px;top:28px;width:46px;aspect-ratio:1;background:conic-gradient(from 0deg,#fff,#b9b9ff,#fff,#ffb3e6,#fff);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:spin 8s linear infinite}
+.m-y2k .bt{background:#1b0b3a;color:#e8ff5a;border-radius:99px}
+/* 6 eco */
+.m-eco{background:#efe8dc;color:#2f3b2a}
+.m-eco .blob{position:absolute;right:-14px;top:-10px;width:55%;aspect-ratio:1;background:#8aa27a;border-radius:63% 37% 54% 46%/55% 48% 52% 45%;z-index:-1}
+.m-eco .blob+.blob{right:22%;top:55%;width:22%;background:#d9a46c}
+.m-eco .t{font:500 21px/1 "Playfair Display",Georgia,serif;max-width:62%;margin-top:18px}
+.m-eco .bt{background:#2f3b2a;color:#efe8dc;border-radius:99px}
+/* 7 swiss */
+.m-swiss{background:#fff;color:#111;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.m-swiss .l{padding:12px 14px;position:relative}
+.m-swiss .r{background:#e3211b;color:#fff;position:relative;padding:12px}
+.m-swiss .t{font:800 26px/0.86 var(--body);letter-spacing:-.06em;margin-top:22px}
+.m-swiss .num{position:absolute;right:10px;bottom:4px;font:800 54px/1 var(--body);letter-spacing:-.08em}
+.m-swiss .bt{background:#111;color:#fff;border-radius:0}
+/* 8 memphis */
+.m-mem{background:#fff6e5;color:#222}
+.m-mem .sh{position:absolute;z-index:-1}
+.m-mem .a{right:18px;top:20px;width:40px;height:40px;border-radius:50%;background:#ff5d8f}
+.m-mem .b{right:62px;bottom:20px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:36px solid #2ec4b6}
+.m-mem .c{right:10px;bottom:16px;width:50px;height:12px;background:repeating-linear-gradient(90deg,#222 0 4px,transparent 4px 8px)}
+.m-mem .d{left:44%;top:10px;width:46px;height:14px;border:3px solid #ffbe0b;border-radius:0 0 30px 30px;border-top:0}
+.m-mem .t{font:600 20px/0.95 var(--display);letter-spacing:-.04em;max-width:62%;margin-top:18px}
+.m-mem .bt{background:#ffbe0b;border:2px solid #222;box-shadow:3px 3px 0 #222;border-radius:4px}
+/* 9 medical */
+.m-med{background:linear-gradient(180deg,#eef6ff,#fff);color:#13325b}
+.m-med .t{font:700 18px/1.05 var(--body);letter-spacing:-.03em;max-width:60%;margin-top:18px}
+.m-med .ph{position:absolute;right:14px;top:30px;width:34%;height:62%;border-radius:14px;background:linear-gradient(160deg,#cfe3ff,#9fc4f5)}
+.m-med .ph::after{content:"+";position:absolute;left:-10px;top:12px;width:24px;height:24px;border-radius:8px;background:#fff;color:#2f7de1;font:800 16px/24px var(--body);text-align:center;box-shadow:0 3px 10px rgba(19,50,91,.15)}
+.m-med .bt{background:#2f7de1;color:#fff;border-radius:8px}
+/* 10 retro 70s */
+.m-retro{background:#f6e3c3;color:#4a2513}
+.m-retro .w{position:absolute;left:0;right:0;bottom:-8px;height:58%;z-index:-1;background:repeating-radial-gradient(circle at 110% 120%,#e86a22 0 10px,#f2a33a 10px 20px,#7a3b18 20px 30px,#f6e3c3 30px 40px)}
+.m-retro .t{font:700 22px/0.9 "Playfair Display",Georgia,serif;font-style:italic;max-width:70%}
+.m-retro .bt{background:#4a2513;color:#f6e3c3;border-radius:99px;bottom:auto;top:46%}
+/* 11 editorial */
+.m-ed{background:#f3efe7;color:#1b1b1b}
+.m-ed .t{font:600 30px/0.85 "Playfair Display",Georgia,serif;letter-spacing:-.03em;margin-top:12px}
+.m-ed .cols{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m-ed .cols i{display:block;height:24px;background:repeating-linear-gradient(180deg,#1b1b1b 0 1.5px,transparent 1.5px 5px);opacity:.35}
+.m-ed .nv{border-bottom:1px solid #1b1b1b;padding-bottom:5px}
+/* 12 glass */
+.m-glass{background:linear-gradient(135deg,#ff7eb3,#7a5cff 50%,#2bd2ff);color:#fff}
+.m-glass .g{position:absolute;left:14px;right:22%;top:30px;bottom:14px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px}
+.m-glass .ball{position:absolute;right:16px;top:18px;width:58px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffd36b 40%,#ff7a59)}
+.m-glass .t{font:600 17px/1.05 var(--body);margin-top:0;letter-spacing:-.02em}
+.m-glass .bt{left:26px;bottom:26px;background:#fff;color:#7a5cff;border-radius:99px}
+
+/* ---------- turnkey ---------- */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.key{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 20px 26px;min-height:200px;position:relative;background:rgba(255,255,255,.35);transition:background .2s}
+.key:hover{background:var(--yellow)}
+.key .n{font-family:var(--hand);font-size:26px;line-height:1}
+.key h3{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.03em;line-height:1.1;margin:16px 0 8px}
+.key p{font-size:14px;color:#33322e}
+.not{margin-top:22px;text-align:center;font-size:14px;color:var(--muted)}
+.not b{color:var(--ink)}
+
+/* ---------- promo (dark) ---------- */
+.promo{background:var(--ink);color:#f4f3ef;border-radius:32px;margin:0 clamp(8px,2vw,24px);padding:84px 0;position:relative;overflow:hidden}
+.promo .paren{color:var(--yellow)}
+.promo .sec-head p.lead{color:#bdbab2}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{border:1.5px solid #3a3934;border-radius:20px;padding:24px;background:#191917;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--yellow);transform:translateY(-3px)}
+.pcard .ic{width:44px;height:44px;border-radius:12px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font:600 13px var(--display);margin-bottom:18px}
+.pcard h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.03em;margin-bottom:8px}
+.pcard p{color:#bdbab2;font-size:14px}
+.promo-band{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.promo-band .stk b{font-size:clamp(14px,1.8vw,22px);color:var(--ink)}
+.promo-doodle{position:absolute;right:-40px;top:-30px;width:260px;opacity:.9}
+.promo-doodle path{fill:none;stroke:var(--yellow);stroke-width:6;stroke-linecap:round}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{position:relative;padding:20px 18px 22px;border:2px solid var(--ink);border-radius:18px;background:#fff}
+.step:nth-child(even){transform:rotate(1deg)}.step:nth-child(odd){transform:rotate(-1deg)}
+.step .n{position:absolute;top:-16px;left:14px;background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font:600 13px var(--display)}
+.step h3{font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:-.03em;margin:8px 0 6px;line-height:1.15}
+.step p{font-size:13px;color:var(--muted)}
+
+/* ---------- quiz ---------- */
+.quiz-box{max-width:860px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:8px 10px 0 var(--ink);overflow:hidden}
+.q-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:2px solid var(--ink);gap:16px}
+.q-top .caps{white-space:nowrap}
+.bar{flex:1;height:10px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .35s}
+.q-body{padding:30px 28px 26px;min-height:360px}
+.q-title{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.6vw,28px);letter-spacing:-.035em;line-height:1.1}
+.q-hint{color:var(--muted);font-size:14px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:22px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--ink);border-radius:14px;padding:13px 14px;background:#fff;font:600 14px var(--body);cursor:pointer;transition:background .12s,transform .12s}
+.opt:hover{transform:translateY(-1px);background:#fffbe6}
+.opt .box{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.opt.multi .box{border-radius:5px}
+.opt[aria-pressed="true"]{background:var(--yellow)}
+.opt[aria-pressed="true"] .box::after{content:"";width:8px;height:8px;background:var(--ink);border-radius:inherit}
+.fields{display:grid;gap:12px;margin-top:22px;max-width:520px}
+.field label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;font:500 15px var(--body);background:#fff;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;box-shadow:0 0 0 3px var(--yellow)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:4px}
+.consent input{margin-top:3px;width:16px;height:16px;accent-color:#111;flex:none}
+.q-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-top:2px solid var(--ink);gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:12px 22px;font:800 13px var(--body);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s;background:#fff;color:var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.yellow{background:var(--yellow)}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.err{color:#c2261b;font-size:13px;font-weight:700;min-height:18px}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-family:var(--display);font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;line-height:1.05;font-weight:500}
+.done p{color:var(--muted);margin:12px auto 22px;max-width:440px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ---------- short form + contacts ---------- */
+.contact-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
+.form-card{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:28px}
+.form-card .fields{max-width:none;margin-top:18px}
+.tg-card{position:relative;background:var(--yellow);border:2px solid var(--ink);border-radius:26px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-decoration:none;min-height:340px;transition:transform .2s}
+.tg-card:hover{transform:rotate(-1deg)}
+.tg-card .handle{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.6vw,62px);letter-spacing:-.05em;line-height:.95;word-break:break-word}
+.tg-card .plane{position:absolute;right:-18px;top:-12px;width:170px;opacity:.95;transform:rotate(-12deg)}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-top:2px solid var(--ink);padding:18px 4px}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:var(--display);font-weight:500;font-size:clamp(16px,1.8vw,20px);letter-spacing:-.03em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--body);font-weight:400;font-size:28px;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;color:var(--muted);max-width:680px}
+
+/* ---------- footer ---------- */
+footer{padding:70px 0 40px;text-align:center}
+.foot-big{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(40px,9vw,120px);display:block;text-decoration:none;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.08em 0 .04em;transition:background .2s}
+.foot-big:hover{background:var(--yellow)}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.foot-row a{text-decoration:none}
+.foot-row a:hover{text-decoration:underline}
+
+/* floating tg */
+.float-tg{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+.float-tg:hover{transform:rotate(-10deg) scale(1.06)}
+.float-tg svg{width:26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .nav{display:none}
+  .keys{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:28px}
+  .promo-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .top .wrap{height:56px}
+  .cta-pill{padding:7px 12px;font-size:10px}
+  .hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:"f f" "l r"}
+  .frame{grid-area:f;max-width:280px;margin:0 auto}
+  .hero-left{grid-area:l}.hero-right{grid-area:r}
+  .reel{width:140px}
+  .keys{grid-template-columns:1fr}
+  .key{min-height:0}
+  .steps{grid-template-columns:1fr}
+  .q-body{padding:24px 18px;min-height:0}
+  .q-top,.q-nav{padding:14px 16px}
+  .q-top .bar{max-width:none}
+  .opts{grid-template-columns:1fr 1fr}
+  .opt{font-size:13px;padding:11px}
+  .sec{padding:64px 0}
+  .promo{padding:64px 0;border-radius:24px}
+  .quiz-box{box-shadow:5px 6px 0 var(--ink)}
+}
+@media (max-width:400px){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .doodle path{stroke-dashoffset:0}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="di_jobka — на главную">
+      <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M4 3 L4 40 L13 32 L19 46 L26 43 L20 29 L33 29 Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+      di_jobka
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a class="pill" href="#catalog">Каталог</a>
+      <a class="pill" href="#turnkey">Под ключ</a>
+      <a class="pill" href="#promo">Продвижение</a>
+      <a class="pill" href="#process">Процесс</a>
+      <a class="pill" href="#quiz">Квиз</a>
+    </nav>
+    <a class="cta-pill" href="https://t.me/di_jobka" target="_blank" rel="noopener">↳ Обсудить задачу</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <p class="hero-left caps">Сайты и лендинги,<br>которые приносят<br>заявки — с нуля</p>
+
+      <div class="frame" aria-hidden="true">
+        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+        <svg class="doodle" viewBox="0 0 300 300">
+          <path d="M60 210 C 18 150, 70 70, 130 92 C 190 114, 120 190, 92 150 C 64 110, 150 30, 205 60 C 262 92, 230 170, 178 160 C 140 152, 170 96, 222 112 C 270 128, 268 205, 230 232"/>
+          <path class="s" d="M250 40 l 10 -22"/><path class="s" d="M266 58 l 22 -8"/><path class="s" d="M236 30 l -2 -24"/>
+        </svg>
+        <svg class="mascot" viewBox="0 0 120 150" id="mascot">
+          <!-- original mascot: a pointer cursor with eyes -->
+          <path d="M14 6 L14 122 L42 96 L60 140 L82 131 L64 88 L104 88 Z" fill="#111" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
+          <g class="eye"><circle cx="34" cy="66" r="12" fill="#fff"/><circle class="pupil" cx="36" cy="67" r="5.5" fill="#111"/><rect class="lid" x="21" y="53" width="26" height="26" rx="13" fill="#111"/></g>
+          <g class="eye"><circle cx="64" cy="73" r="12" fill="#fff"/><circle class="pupil" cx="66" cy="74" r="5.5" fill="#111"/><rect class="lid" x="51" y="60" width="26" height="26" rx="13" fill="#111"/></g>
+        </svg>
+      </div>
+
+      <div class="hero-right">
+        <a class="reel" href="#catalog" aria-label="Открыть каталог дизайнов">
+          <div class="mini"><i></i><b>Любой дизайн под вашу задачу</b><em>Каталог</em></div>
+        </a>
+      </div>
+    </div>
+
+    <p class="tagline">лендинги · квизы · формы · реклама</p>
+    <h1 class="headline"><span>Сайты с нуля</span><span>под ключ</span></h1>
+  </div>
+</section>
+
+<!-- ================= WHAT WE MAKE ================= -->
+<section class="make">
+  <div class="wrap">
+    <p class="paren">(что мы делаем)</p>
+    <h2 class="h2">с нуля создаём</h2>
+
+    <div class="stickers rv">
+      <span class="stk" style="--r:-4deg"><small>#лендинги</small><b>под рекламу</b></span>
+      <span class="stk" style="--r:3deg"><small>#сайты-</small><b>визитки</b></span>
+      <span class="stk" style="--r:-2deg"><small>#квиз-</small><b>сайты</b></span>
+      <span class="stk" style="--r:5deg"><small>#сайты</small><b>для экспертов</b></span>
+      <svg class="seal" viewBox="0 0 100 100" aria-label="Под ключ"><path id="sealp" fill="#ffd21f" stroke="#111" stroke-width="1.5"/><text font-family="Unbounded,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle"><tspan x="50" y="48">ПОД</tspan><tspan x="50" y="63">КЛЮЧ</tspan></text></svg>
+      <span class="stk" style="--r:-5deg"><small>#портфолио</small><b>и кейсы</b></span>
+      <span class="stk" style="--r:2deg"><small>#формы →</small><b>google таблицы</b></span>
+      <span class="stk y" style="--r:-3deg"><small>#и даже</small><b>продвижение</b></span>
+    </div>
+
+    <p class="caps sub-note">Под имиджевые<br>и продающие задачи</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= CATALOG ================= -->
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(каталог)</p>
+      <h2 class="h2">любой дизайн — абсолютно</h2>
+      <p class="lead">Ниже — только примеры направлений. Соберём сайт в любом стиле: по вашему референсу, под фирменный стиль или полностью с нуля.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Фильтр стилей">
+      <button class="chip" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" data-f="light" aria-pressed="false">Светлые</button>
+      <button class="chip" data-f="bold" aria-pressed="false">Яркие</button>
+      <button class="chip" data-f="dark" aria-pressed="false">Тёмные</button>
+      <button class="chip" data-f="premium" aria-pressed="false">Премиум</button>
+      <button class="chip" data-f="soft" aria-pressed="false">Мягкие</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-tags="light bold">
+        <div class="mock m-paper"><div class="nv"><i></i><i></i><i></i><i></i></div><span class="d"></span><div class="t">Студия</div><div class="t">с характером</div><span class="bt">обсудить</span></div>
+        <div class="info"><h3>Бумажный брутализм</h3><p>Как этот сайт: фактура, крупный гротеск, стикеры, рисованные элементы.</p><div class="row"><span class="tg">креативщики · студии</span><button class="want" data-style="Бумажный брутализм">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="light">
+        <div class="mock m-min"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Просто. <b>Чисто.</b> По делу.</div><span class="o"></span><span class="bt">Подробнее</span></div>
+        <div class="info"><h3>Чистый минимализм</h3><p>Воздух, сетка, ничего лишнего — фокус на продукте и цифрах.</p><div class="row"><span class="tg">сервисы · B2B · финтех</span><button class="want" data-style="Минимализм">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="dark premium">
+        <div class="mock m-lux"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t"><small>EST. 2026</small>Искусство деталей</div><span class="ln"></span><span class="bt">Записаться</span></div>
+        <div class="info"><h3>Люкс / премиум</h3><p>Тёмный фон, золото, антиква и много пространства.</p><div class="row"><span class="tg">недвижимость · бьюти · ювелирка</span><button class="want" data-style="Люкс / премиум">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="dark bold">
+        <div class="mock m-neon"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Технологии <em>нового уровня</em></div><span class="bt">Начать</span></div>
+        <div class="info"><h3>Неон / tech</h3><p>Градиенты, свечение, сетка — для IT, AI и онлайн-школ.</p><div class="row"><span class="tg">IT · AI · инфобиз</span><button class="want" data-style="Неон / tech">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="bold">
+        <div class="mock m-y2k"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Very <b>cool</b><br>drop</div><span class="star"></span><span class="bt">Хочу!</span></div>
+        <div class="info"><h3>Y2K / кислота</h3><p>Хром, контурный шрифт, кислотные цвета — громко и молодёжно.</p><div class="row"><span class="tg">ивенты · мерч · музыка</span><button class="want" data-style="Y2K">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="light soft">
+        <div class="mock m-eco"><span class="blob"></span><span class="blob"></span><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Натурально и бережно</div><span class="bt">Каталог</span></div>
+        <div class="info"><h3>Эко / натурал</h3><p>Тёплые оттенки, органичные формы, мягкая антиква.</p><div class="row"><span class="tg">косметика · еда · wellness</span><button class="want" data-style="Эко / натурал">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="light bold">
+        <div class="mock m-swiss"><div class="l"><div class="nv"><i></i><i></i><i></i></div><div class="t">Чёткая<br>сетка.</div><span class="bt">Смотреть</span></div><div class="r"><span class="num">01</span></div></div>
+        <div class="info"><h3>Швейцарский стиль</h3><p>Строгая типографика, модульная сетка, один акцентный цвет.</p><div class="row"><span class="tg">агентства · архитектура</span><button class="want" data-style="Швейцарский стиль">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="bold light">
+        <div class="mock m-mem"><span class="sh a"></span><span class="sh b"></span><span class="sh c"></span><span class="sh d"></span><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Весело и смело!</div><span class="bt">Поехали</span></div>
+        <div class="info"><h3>Мемфис / игривый</h3><p>Геометрия, паттерны и смелые цвета — для детских и фан-проектов.</p><div class="row"><span class="tg">дети · хобби · ивенты</span><button class="want" data-style="Мемфис / игривый">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="light soft">
+        <div class="mock m-med"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Забота о здоровье без очередей</div><span class="ph"></span><span class="bt">Записаться</span></div>
+        <div class="info"><h3>Медицина / доверие</h3><p>Спокойные голубые тона, ясная структура, акцент на запись.</p><div class="row"><span class="tg">клиники · стоматология</span><button class="want" data-style="Медицина / доверие">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="bold soft">
+        <div class="mock m-retro"><span class="w"></span><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">Groovy вайб 70-х</div><span class="bt">Забронировать</span></div>
+        <div class="info"><h3>Ретро 70-х</h3><p>Волны, тёплая палитра, курсивная антиква — уютно и узнаваемо.</p><div class="row"><span class="tg">кафе · бары · барбершопы</span><button class="want" data-style="Ретро 70-х">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="light premium">
+        <div class="mock m-ed"><div class="nv"><i></i><i></i><i></i><i></i></div><div class="t">The Journal</div><div class="cols"><i></i><i></i><i></i></div></div>
+        <div class="info"><h3>Журнальный / editorial</h3><p>Крупные заголовки-антиква и колонки, как в глянце.</p><div class="row"><span class="tg">блоги · эксперты · медиа</span><button class="want" data-style="Журнальный">Хочу такой</button></div></div>
+      </article>
+
+      <article class="card" data-tags="bold soft">
+        <div class="mock m-glass"><span class="ball"></span><div class="g"><div class="t">Лёгкость в каждом экране</div></div><span class="bt">Скачать</span></div>
+        <div class="info"><h3>Glassmorphism</h3><p>Матовое стекло, мягкие градиенты, объём — для приложений.</p><div class="row"><span class="tg">приложения · стартапы</span><button class="want" data-style="Glassmorphism">Хочу такой</button></div></div>
+      </article>
+    </div>
+
+    <p class="catalog-note">нет вашего стиля? <a href="#quiz">сделаем любой</a> ✦</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= TURNKEY ================= -->
+<section class="sec" id="turnkey">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(под ключ)</p>
+      <h2 class="h2">всё берём на себя</h2>
+      <p class="lead">Вы приходите с задачей — уходите с работающим сайтом, на который уже идут заявки.</p>
+    </div>
+    <div class="keys rv">
+      <div class="key"><span class="n">01</span><h3>Структура и тексты</h3><p>Разбираемся в продукте и аудитории, пишем смыслы и продающие тексты.</p></div>
+      <div class="key"><span class="n">02</span><h3>Дизайн</h3><p>В любом стиле: из каталога, по вашему референсу или фирменному стилю.</p></div>
+      <div class="key"><span class="n">03</span><h3>Вёрстка с нуля</h3><p>Свой код без конструкторов: быстро грузится и аккуратно смотрится с телефона.</p></div>
+      <div class="key"><span class="n">04</span><h3>Формы и квизы</h3><p>Заявки сразу падают в Google Таблицу, а уведомление — вам в Telegram.</p></div>
+      <div class="key"><span class="n">05</span><h3>Домен и хостинг</h3><p>Поможем купить домен, подключим хостинг и https. Всё оформлено на вас.</p></div>
+      <div class="key"><span class="n">06</span><h3>Аналитика</h3><p>Яндекс Метрика, пиксель VK, цели на отправку формы и UTM-метки в каждой заявке.</p></div>
+      <div class="key"><span class="n">07</span><h3>Юридический минимум</h3><p>Политика конфиденциальности и согласие на обработку данных в каждой форме.</p></div>
+      <div class="key"><span class="n">08</span><h3>Запуск и правки</h3><p>Проверяем всё вживую, отправляем тестовые заявки, вносим правки после запуска.</p></div>
+    </div>
+    <p class="not">Не берём только <b>интернет-магазины с корзиной</b> — всё остальное делаем.</p>
+  </div>
+</section>
+
+<!-- ================= PROMO ================= -->
+<section class="promo" id="promo">
+  <svg class="promo-doodle" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 160 C 10 90, 90 40, 120 80 S 70 170, 140 150 S 190 60, 150 30"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(и даже)</p>
+      <h2 class="h2">продвижение</h2>
+      <p class="lead">Сайт — только половина дела. Настроим рекламу и доведём до заявок: сайт сразу собирается с целями, пикселями и метками, чтобы реклама училась на реальных лидах.</p>
+    </div>
+    <div class="promo-grid rv">
+      <div class="pcard"><div class="ic">VK</div><h3>VK Реклама</h3><p>Лид-формы, трафик на сайт, ретаргетинг, продвижение сообщества и постов.</p></div>
+      <div class="pcard"><div class="ic">Я</div><h3>Яндекс Директ</h3><p>Поиск и РСЯ, автостратегии на цели Метрики, оптимизация по заявкам.</p></div>
+      <div class="pcard"><div class="ic">TG</div><h3>Telegram Ads и посевы</h3><p>Официальная реклама в Telegram и закупка постов в тематических каналах.</p></div>
+    </div>
+    <div class="promo-band">
+      <span class="stk y" style="--r:-3deg"><b>цели и пиксели</b></span>
+      <span class="stk" style="--r:2deg"><b>utm в каждой заявке</b></span>
+      <span class="stk y" style="--r:-1deg"><b>отчёт по заявкам</b></span>
+      <span class="stk" style="--r:3deg"><b>a/b тесты</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(процесс)</p>
+      <h2 class="h2">как мы работаем</h2>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="n">01</span><h3>Бриф</h3><p>Квиз или созвон: задача, аудитория, стиль, сроки. Называем стоимость.</p></div>
+      <div class="step"><span class="n">02</span><h3>Прототип и дизайн</h3><p>Собираем структуру и показываем дизайн первого экрана, утверждаем.</p></div>
+      <div class="step"><span class="n">03</span><h3>Вёрстка</h3><p>Верстаем все блоки, подключаем формы, квиз и таблицу заявок.</p></div>
+      <div class="step"><span class="n">04</span><h3>Запуск</h3><p>Домен, хостинг, Метрика, пиксели. Тестовые заявки — сайт живой.</p></div>
+      <div class="step"><span class="n">05</span><h3>Реклама</h3><p>По желанию запускаем трафик и смотрим, сколько стоит заявка.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= QUIZ ================= -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(квиз)</p>
+      <h2 class="h2">соберём ваш сайт за минуту</h2>
+      <p class="lead">Ответьте на 5 вопросов — вернёмся со стоимостью и идеями. Кстати, такой квиз можем сделать и вам.</p>
+    </div>
+
+    <div class="quiz-box" id="quizBox">
+      <div class="q-top"><span class="caps" id="qCount">Шаг 1 из 6</span><div class="bar"><i id="qBar"></i></div></div>
+      <div class="q-body" id="qBody" aria-live="polite"></div>
+      <div class="q-nav" id="qNav">
+        <button class="btn" id="qBack" type="button">← Назад</button>
+        <button class="btn primary" id="qNext" type="button">Далее →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SHORT FORM + TG ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(или коротко)</p>
+      <h2 class="h2">оставьте заявку</h2>
+    </div>
+    <div class="contact-grid">
+      <form class="form-card" id="leadForm" novalidate>
+        <p class="q-title">Расскажите о задаче — ответим в ближайшее время</p>
+        <div class="fields">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="fContact">Telegram или телефон</label><input id="fContact" name="contact" placeholder="@username или +7…" required></div>
+          <div class="field"><label for="fMsg">Что нужно сделать</label><textarea id="fMsg" name="message" placeholder="Например: лендинг для студии растяжки с квизом и записью"></textarea></div>
+          <label class="consent"><input type="checkbox" name="consent" required> <span>Согласен(на) на обработку персональных данных и с <a href="politika.html" target="_blank">политикой конфиденциальности</a></span></label>
+          <p class="err" id="formErr"></p>
+          <button class="btn primary" type="submit">Отправить заявку →</button>
+        </div>
+      </form>
+
+      <a class="tg-card" href="https://t.me/di_jobka" target="_blank" rel="noopener">
+        <svg class="plane" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 46 L90 12 L74 86 L50 66 L36 80 L36 60 L80 22 L30 56 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+        <span class="caps">Быстрее всего — в Telegram</span>
+        <span>
+          <span class="handle">@di_jobka</span>
+          <span class="btn primary" style="margin-top:20px">Написать в Telegram →</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="paren">(вопросы)</p>
+      <h2 class="h2">частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Сколько стоит сайт?</summary><p>Зависит от объёма, дизайна и того, что уже есть: тексты, фото, логотип. Пройдите квиз или напишите в Telegram — назовём стоимость после короткого брифа.</p></details>
+      <details><summary>Можно сделать по моему референсу?</summary><p>Да. Пришлите сайты, которые нравятся, — соберём свой дизайн в похожем настроении, без копирования чужого.</p></details>
+      <details><summary>Куда приходят заявки с сайта?</summary><p>В вашу Google Таблицу: имя, контакт, ответы квиза, источник и UTM-метки. Параллельно — уведомление в Telegram, чтобы не пропустить ни одной.</p></details>
+      <details><summary>Кто покупает домен и хостинг?</summary><p>Оформляем на вас, чтобы сайт был вашей собственностью. Поможем выбрать, купить и всё подключить.</p></details>
+      <details><summary>Делаете интернет-магазины?</summary><p>Магазины с корзиной и оплатой — нет. Лендинги, сайты-визитки, квиз-сайты, портфолио, сайты услуг и экспертов — да.</p></details>
+      <details><summary>Поможете с рекламой после запуска?</summary><p>Да: VK Реклама, Яндекс Директ, Telegram Ads и посевы. Сайт сразу готовим к рекламе — с целями, пикселями и метками.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="paren" style="margin-bottom:14px">(давайте сделаем ваш сайт)</p>
+    <a class="foot-big" href="https://t.me/di_jobka" target="_blank" rel="noopener">@di_jobka</a>
+    <div class="foot-row">
+      <span>© <span id="yr">2026</span> di_jobka · сайты под ключ</span>
+      <a href="politika.html">Политика конфиденциальности</a>
+      <a href="https://t.me/di_jobka" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-tg" href="https://t.me/di_jobka" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 21 4l-3.2 16.2-5.6-4.2-2.9 2.8.4-4.6L18 7.6 8 13.4z" fill="#111"/></svg>
+</a>
+
+<script>
+/* ================== НАСТРОЙКА ==================
+   Вставьте сюда URL веб-приложения Google Apps Script
+   (см. README.md → «Подключить Google Таблицу»).
+   Пока пусто — заявки не уходят, а в консоль пишется предупреждение. */
+const SHEET_ENDPOINT = "";
+/* ============================================== */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* --- seal shape --- */
+(function(){
+  const n=22, R=48, r=43, pts=[];
+  for(let i=0;i<n*2;i++){const a=Math.PI*i/n, rad=i%2?r:R; pts.push((50+rad*Math.cos(a)).toFixed(2)+','+(50+rad*Math.sin(a)).toFixed(2));}
+  document.getElementById('sealp').setAttribute('d','M'+pts.join('L')+'Z');
+})();
+
+/* --- mascot eyes follow pointer --- */
+(function(){
+  const svg=document.getElementById('mascot'); if(!svg) return;
+  const pupils=[...svg.querySelectorAll('.pupil')];
+  const base=pupils.map(p=>({x:+p.getAttribute('cx')-2,y:+p.getAttribute('cy')-1}));
+  window.addEventListener('pointermove',e=>{
+    const b=svg.getBoundingClientRect();
+    pupils.forEach((p,i)=>{
+      const ex=b.left+base[i].x/120*b.width, ey=b.top+base[i].y/150*b.height;
+      const a=Math.atan2(e.clientY-ey,e.clientX-ex);
+      p.setAttribute('cx',(base[i].x+Math.cos(a)*5).toFixed(1));
+      p.setAttribute('cy',(base[i].y+Math.sin(a)*5).toFixed(1));
+    });
+  },{passive:true});
+})();
+
+/* --- reveal on scroll --- */
+(function(){
+  const els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* --- catalog filter --- */
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));
+  const f=ch.dataset.f;
+  document.querySelectorAll('#grid .card').forEach(card=>{card.hidden=!(f==='all'||card.dataset.tags.split(' ').includes(f));});
+}));
+
+/* --- utm & source --- */
+function meta(){
+  const q=new URLSearchParams(location.search), m={};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid','rb_clickid'].forEach(k=>{if(q.get(k)) m[k]=q.get(k);});
+  m.page=location.href; m.referrer=document.referrer||'';
+  return m;
+}
+
+/* --- send to Google Sheets (Apps Script web app) --- */
+async function sendLead(data){
+  const payload=Object.assign({sent_at:new Date().toISOString()},data,meta());
+  if(!SHEET_ENDPOINT){console.warn('SHEET_ENDPOINT не задан — заявка не отправлена:',payload);return true;}
+  // text/plain не вызывает CORS-preflight, Apps Script читает тело как JSON
+  await fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  if(window.ym&&window.YM_ID) try{ym(YM_ID,'reachGoal','lead')}catch(e){}
+  return true;
+}
+
+/* --- short form --- */
+document.getElementById('leadForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, err=document.getElementById('formErr'), btn=f.querySelector('button[type=submit]');
+  if(f.website.value) return; // honeypot
+  if(!f.name.value.trim()||!f.contact.value.trim()){err.textContent='Заполните имя и контакт';return;}
+  if(!f.consent.checked){err.textContent='Нужно согласие на обработку данных';return;}
+  err.textContent=''; btn.disabled=true; btn.textContent='Отправляем…';
+  try{
+    await sendLead({form:'Короткая форма',name:f.name.value.trim(),contact:f.contact.value.trim(),message:f.message.value.trim()});
+    f.innerHTML='<div class="done"><p class="big">Заявка у нас ✦</p><p>Скоро напишем. Если срочно — <a href="https://t.me/di_jobka" target="_blank" rel="noopener">@di_jobka</a> в Telegram.</p></div>';
+  }catch(x){err.textContent='Не получилось отправить. Напишите нам в Telegram: @di_jobka';btn.disabled=false;btn.textContent='Отправить заявку →';}
+});
+
+/* --- quiz --- */
+const STEPS=[
+  {key:'type',title:'Какой сайт нужен?',hint:'Выберите один вариант',opts:['Лендинг под рекламу','Сайт-визитка','Квиз-сайт','Многостраничный сайт услуг','Портфолио / сайт эксперта','Пока не знаю']},
+  {key:'style',title:'Какой стиль ближе?',hint:'Можно посмотреть каталог выше',opts:['Минимализм','Бумажный брутализм','Люкс / премиум','Неон / tech','Эко / натурал','Яркий и игривый','По моему референсу','Предложите сами']},
+  {key:'has',title:'Что уже есть?',hint:'Можно несколько',multi:true,opts:['Тексты','Фото / видео','Логотип и фирменный стиль','Домен','Ничего, нужно всё']},
+  {key:'promo',title:'Нужно продвижение после запуска?',hint:'Можно несколько',multi:true,opts:['VK Реклама','Яндекс Директ','Telegram Ads / посевы','Пока не нужно','Не знаю, посоветуйте']},
+  {key:'when',title:'Когда нужен сайт?',hint:'Выберите один вариант',opts:['Как можно скорее','В течение месяца','Не горит, хочу сделать хорошо']},
+  {key:'contacts',title:'Куда прислать стоимость и идеи?',hint:'Ответим в Telegram или позвоним — как удобнее',contacts:true}
+];
+const A={}; let cur=0;
+const qBody=document.getElementById('qBody'),qNext=document.getElementById('qNext'),qBack=document.getElementById('qBack'),qBar=document.getElementById('qBar'),qCount=document.getElementById('qCount'),qNav=document.getElementById('qNav');
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderQ(){
+  const s=STEPS[cur];
+  qCount.textContent=`Шаг ${cur+1} из ${STEPS.length}`;
+  qBar.style.width=((cur)/STEPS.length*100+100/STEPS.length/2)+'%';
+  qBack.disabled=cur===0;
+  qNext.textContent=s.contacts?'Отправить →':'Далее →';
+  let h=`<p class="q-title">${s.title}</p><p class="q-hint">${s.hint}</p>`;
+  if(s.contacts){
+    const c=A.contacts||{};
+    h+=`<div class="fields">
+      <div class="field"><label for="qName">Имя</label><input id="qName" value="${esc(c.name||'')}" autocomplete="name"></div>
+      <div class="field"><label for="qContact">Telegram или телефон</label><input id="qContact" value="${esc(c.contact||'')}" placeholder="@username или +7…"></div>
+      <div class="field"><label for="qNiche">Сфера бизнеса (необязательно)</label><input id="qNiche" value="${esc(c.niche||'')}" placeholder="Например: студия растяжки"></div>
+      <label class="consent"><input type="checkbox" id="qConsent" ${c.consent?'checked':''}> <span>Согласен(на) на обработку персональных данных и с <a href="politika.html" target="_blank">политикой конфиденциальности</a></span></label>
+      <p class="err" id="qErr"></p></div>`;
+  }else{
+    const sel=A[s.key]||(s.multi?[]:null);
+    h+='<div class="opts">'+s.opts.map(o=>{
+      const on=s.multi?sel.includes(o):sel===o;
+      return `<button type="button" class="opt${s.multi?' multi':''}" aria-pressed="${on}" data-v="${esc(o)}"><span class="box"></span>${esc(o)}</button>`;
+    }).join('')+'</div>';
+  }
+  qBody.innerHTML=h;
+  qBody.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.v;
+    if(s.multi){const arr=A[s.key]||[];A[s.key]=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];b.setAttribute('aria-pressed',A[s.key].includes(v));}
+    else{A[s.key]=v;qBody.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(()=>{if(cur<STEPS.length-1){cur++;renderQ();}},220);}
+    updNext();
+  }));
+  updNext();
+}
+function updNext(){const s=STEPS[cur];if(s.contacts){qNext.disabled=false;return;}const v=A[s.key];qNext.disabled=s.multi?!(v&&v.length):!v;}
+function saveContacts(){A.contacts={name:document.getElementById('qName').value.trim(),contact:document.getElementById('qContact').value.trim(),niche:document.getElementById('qNiche').value.trim(),consent:document.getElementById('qConsent').checked};}
+qBack.addEventListener('click',()=>{if(STEPS[cur].contacts)saveContacts();if(cur>0){cur--;renderQ();}});
+qNext.addEventListener('click',async()=>{
+  const s=STEPS[cur];
+  if(!s.contacts){cur++;renderQ();return;}
+  saveContacts(); const c=A.contacts, err=document.getElementById('qErr');
+  if(!c.name||!c.contact){err.textContent='Заполните имя и контакт';return;}
+  if(!c.consent){err.textContent='Нужно согласие на обработку данных';return;}
+  qNext.disabled=true;qNext.textContent='Отправляем…';
+  try{
+    await sendLead({form:'Квиз',name:c.name,contact:c.contact,niche:c.niche,type:A.type,style:A.style,has:(A.has||[]).join(', '),promo:(A.promo||[]).join(', '),when:A.when});
+    qBar.style.width='100%';qCount.textContent='Готово';qNav.style.display='none';
+    qBody.innerHTML='<div class="done"><p class="big">Спасибо, задача у нас ✦</p><p>Изучим ответы и вернёмся со стоимостью и идеями. Не хотите ждать — напишите сразу.</p><a class="btn yellow" href="https://t.me/di_jobka" target="_blank" rel="noopener">@di_jobka в Telegram →</a></div>';
+  }catch(x){err.textContent='Не получилось отправить. Напишите нам в Telegram: @di_jobka';qNext.disabled=false;qNext.textContent='Отправить →';}
+});
+renderQ();
+
+/* «Хочу такой» в каталоге → стиль в квиз */
+document.querySelectorAll('.want').forEach(b=>b.addEventListener('click',()=>{
+  const st=STEPS[1]; const v=b.dataset.style;
+  if(!st.opts.includes(v)) st.opts.splice(st.opts.length-2,0,v);
+  A.style=v; if(!A.type){cur=0;}else{cur=2;}
+  renderQ();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
