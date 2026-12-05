@@ -1,11 +1,12 @@
 /**
- * Приём заявок с сайта в Google Таблицу (+ уведомление в Telegram).
+ * Приём заявок с сайта в Google Таблицу (+ уведомления в Telegram и/или на почту).
  *
  * Как подключить — см. README.md, коротко:
  * 1. Таблица → Расширения → Apps Script → вставить этот код → Сохранить.
  * 2. (необязательно) Настройки проекта → Свойства скрипта:
  *      TG_TOKEN   — токен бота от @BotFather
  *      TG_CHAT_ID — ваш chat id (куда слать уведомления)
+ *      NOTIFY_EMAIL — почта для уведомлений (можно несколько через запятую)
  * 3. Начать развёртывание → Новое развёртывание → Веб-приложение:
  *      Запуск от имени: Я;  У кого есть доступ: Все.
  * 4. Скопировать URL веб-приложения в SHEET_ENDPOINT в index.html.
@@ -55,6 +56,7 @@ function doPost(e) {
     sheet.appendRow(row);
 
     notifyTelegram_(data);
+    notifyEmail_(data);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -142,4 +144,29 @@ function testLead() {
     sent_at: new Date().toISOString(), form: 'Тест', name: 'Тестовый клиент', contact: '@test', message: 'Проверка связи'
   }) } };
   Logger.log(doPost(fake).getContent());
+}
+
+/* ---------- уведомление на почту ---------- */
+
+function notifyEmail_(data) {
+  const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
+  if (!to) return; // почта не указана — пропускаем
+  try {
+    const esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    const rows = Object.keys(COLUMNS)
+      .filter(function (k) { return data[k]; })
+      .map(function (k) {
+        return '<tr><td style="padding:4px 14px 4px 0;color:#888">' + COLUMNS[k] +
+               '</td><td style="padding:4px 0"><b>' + esc(data[k]) + '</b></td></tr>';
+      }).join('');
+    const contact = String(data.contact || '');
+    MailApp.sendEmail({
+      to: to,
+      subject: 'Новая заявка с сайта' + (data.name ? ': ' + data.name : ''),
+      htmlBody: '<h3 style="margin:0 0 12px">Новая заявка</h3><table>' + rows + '</table>',
+      replyTo: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact) ? contact : undefined
+    });
+  } catch (err) {
+    console.error('Email notify failed: ' + err);
+  }
 }
