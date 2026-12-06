@@ -347,6 +347,7 @@ addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; m
 /* ---------- loop ---------- */
 const clock = new THREE.Timer();
 const camPos = new THREE.Vector3();
+const _fw = new THREE.Vector3();
 let idle = 0;
 function frame() {
   clock.update(); const dt = Math.min(clock.getDelta(), 0.05), t = clock.getElapsed();
@@ -384,6 +385,10 @@ function frame() {
   floorU.uTime.value += dt * S.drive; floorU.uDrive.value = S.drive; floorU.uRing.value = S.ring; floorU.uGrid.value = S.grid;
   floor.position.z = 0; if (reflector) reflector.visible = S.xray < 0.6;
   horizonU.uGlow.value = S.glow;
+  // свечение горизонта всегда «за» сценой по направлению взгляда
+  _fw.set(camTarget.x - camera.position.x, 0, camTarget.z - camera.position.z).normalize();
+  horizon.position.set(camera.position.x + _fw.x * 70, 18, camera.position.z + _fw.z * 70);
+  horizon.lookAt(camera.position.x, 18, camera.position.z);
   bloom.strength = S.bloom;
 
   // полосы скорости
