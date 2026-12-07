@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АРАКС — спа-салон в Вологде · концепт сайта</title>
+<meta name="description" content="Концепт сайта для спа-салона «АРАКС» (Вологда): хаммам, массажи, спа-программы для одного, двоих и троих.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-300-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:300;font-display:swap;src:url(fonts/manrope-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:300;font-display:swap;src:url(fonts/manrope-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/manrope-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{
+  --bg:#13100e; --bg2:#1b1714; --card:#221d19; --line:rgba(239,228,214,.12);
+  --ink:#efe4d6; --muted:#a99c8c; --sand:#c9a77c; --sand2:#e4cba6; --stone:#3a332d;
+  --serif:'Cormorant',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+.serif{font-family:var(--serif)}
+em{font-family:var(--serif);font-style:italic;color:var(--sand2);font-weight:300}
+
+/* grain */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* concept banner */
+.concept{background:var(--sand);color:#1a1410;font-size:12.5px;font-weight:500;text-align:center;padding:8px 16px;letter-spacing:.02em;position:relative;z-index:60}
+.concept b{font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(19,16,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo small{font-family:var(--serif);font-style:italic;color:var(--sand);font-size:15px;margin-bottom:2px}
+.logo span{font-family:var(--sans);font-weight:300;letter-spacing:.32em;font-size:22px}
+.menu{display:flex;gap:30px;font-size:13.5px;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--sand);color:var(--ink);padding:13px 24px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:.3s;cursor:pointer;background:transparent;font-family:var(--sans)}
+.btn:hover{background:var(--sand);color:#1a1410}
+.btn.fill{background:var(--sand);color:#1a1410}
+.btn.fill:hover{background:var(--sand2)}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:center;overflow:hidden;padding:80px 0 70px}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;pointer-events:none}
+.g1{width:620px;height:620px;right:-120px;top:-60px;background:radial-gradient(#6b4a2c,transparent 70%)}
+.g2{width:480px;height:480px;left:-160px;bottom:-120px;background:radial-gradient(#3b2a1e,transparent 70%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--sand)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,6.6vw,96px);line-height:.98;letter-spacing:-.01em;margin:26px 0 26px}
+h1 em{display:block}
+.lead{max-width:470px;color:var(--muted);font-size:17px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;align-items:center}
+.phone{font-family:var(--serif);font-size:24px;color:var(--ink);margin-left:8px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:46px;color:var(--muted);font-size:13.5px}
+.rating b{font-family:var(--serif);font-size:38px;font-weight:400;color:var(--ink);line-height:1}
+.stars{color:var(--sand);letter-spacing:3px;font-size:14px}
+
+/* stones */
+.stones{position:relative;height:560px}
+.stones svg:not(.leaf){position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:min(380px,90%);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}
+.steam{position:absolute;left:50%;bottom:300px;width:220px;height:300px;transform:translateX(-50%);pointer-events:none}
+.steam i{position:absolute;bottom:0;width:90px;height:90px;border-radius:50%;background:radial-gradient(rgba(239,228,214,.38),transparent 65%);filter:blur(14px);animation:rise 7s linear infinite;opacity:0}
+.steam i:nth-child(1){left:20px;animation-delay:0s}
+.steam i:nth-child(2){left:80px;animation-delay:1.8s;width:120px;height:120px}
+.steam i:nth-child(3){left:50px;animation-delay:3.6s}
+.steam i:nth-child(4){left:110px;animation-delay:5.2s;width:70px;height:70px}
+@keyframes rise{0%{transform:translateY(40px) scale(.6);opacity:0}20%{opacity:.9}100%{transform:translateY(-280px) translateX(20px) scale(1.6);opacity:0}}
+.leaf{position:absolute;right:6%;top:40px;width:120px;opacity:.85;animation:sway 6s ease-in-out infinite;transform-origin:bottom left}
+@keyframes sway{50%{transform:rotate(4deg)}}
+
+/* info strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:26px 22px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin-bottom:2px}
+
+/* sections */
+section{padding:120px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.8vw,64px);line-height:1.02;letter-spacing:-.01em}
+.sec-head p{max-width:400px;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.quote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.25}
+.quote em{color:var(--sand2)}
+.about-text p{color:var(--muted);margin-bottom:18px;font-size:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:70px;border:1px solid var(--line)}
+.pillar{background:var(--bg);padding:34px 28px}
+.pillar .n{font-family:var(--serif);font-style:italic;color:var(--sand);font-size:20px}
+.pillar h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:14px 0 8px}
+.pillar p{color:var(--muted);font-size:14.5px}
+
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px 24px;display:flex;flex-direction:column;min-height:250px;position:relative;overflow:hidden;transition:.4s}
+.prog::before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(rgba(201,167,124,.22),transparent 70%);transition:.5s}
+.prog:hover{transform:translateY(-6px);border-color:rgba(201,167,124,.45)}
+.prog:hover::before{transform:scale(1.5)}
+.prog .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+.prog h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:16px 0 auto}
+.prog .foot{display:flex;justify-content:space-between;align-items:end;margin-top:26px}
+.price{font-family:var(--serif);font-size:30px;line-height:1}
+.price small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-right:4px}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;cursor:pointer}
+.prog:hover .arrow{background:var(--sand);border-color:var(--sand);color:#1a1410}
+
+/* massages list */
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto 150px;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:.3s;cursor:pointer}
+.row:hover{padding-left:14px;background:linear-gradient(90deg,rgba(201,167,124,.08),transparent)}
+.row .i{font-family:var(--serif);font-style:italic;color:var(--sand);font-size:18px}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,34px)}
+.row .price{font-size:26px;text-align:right}
+.row .go{justify-self:end;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row:hover .go{color:var(--sand)}
+
+/* together tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{border:1px solid var(--line);border-radius:999px;padding:11px 22px;font-size:13.5px;color:var(--muted);cursor:pointer;background:none;font-family:var(--sans);transition:.3s}
+.tab.on{background:var(--ink);color:#1a1410;border-color:var(--ink)}
+.panel{display:none;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.duo{border:1px solid var(--line);border-radius:22px;padding:30px 26px;background:linear-gradient(160deg,#241e19,#191512)}
+.duo .who{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.duo h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:12px 0 22px;line-height:1.05}
+
+/* course */
+.course{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.c-card{border-radius:24px;padding:34px 30px;border:1px solid var(--line);background:var(--bg2);position:relative}
+.c-card.hl{background:var(--sand);color:#1a1410;border-color:var(--sand)}
+.c-card.hl .muted,.c-card.hl .tag{color:#5a4632}
+.c-card .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+.c-card h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:18px 0 6px;line-height:1}
+.c-card .price{font-size:40px;margin-top:30px}
+.muted{color:var(--muted)}
+
+/* gift */
+.gift{border-radius:32px;overflow:hidden;position:relative;background:radial-gradient(circle at 80% 20%,#5a3e26,transparent 55%),linear-gradient(135deg,#2a211b,#16120f);border:1px solid var(--line);padding:70px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.card-gift{aspect-ratio:1.6;border-radius:20px;background:linear-gradient(135deg,var(--sand2),var(--sand) 50%,#9a7a52);color:#1a1410;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-6deg);box-shadow:0 40px 60px rgba(0,0,0,.45)}
+.card-gift .logo span{font-size:20px}
+.card-gift .sum{font-family:var(--serif);font-size:34px;font-style:italic}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.big-rate{font-family:var(--serif);font-size:clamp(110px,14vw,190px);line-height:.85;font-weight:300}
+.big-rate span{font-size:.3em;color:var(--muted);font-style:italic}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:16px;padding:10px 0 12px;margin-bottom:24px;outline:none;font-weight:300}
+select option{background:var(--card)}
+input:focus,select:focus,textarea:focus{border-color:var(--sand)}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok h3{font-family:var(--serif);font-weight:400;font-size:36px;margin-bottom:10px}
+.contacts dl{display:grid;gap:26px;margin-top:40px}
+.contacts dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+.contacts dd{font-family:var(--serif);font-size:26px;line-height:1.2}
+.contacts dd a:hover{color:var(--sand2)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+/* sticky mobile cta */
+.mcta{display:none}
+
+@media (max-width:980px){
+  .menu{display:none}
+  .hero-grid,.about-grid,.rev,.book,.gift{grid-template-columns:1fr}
+  .stones{height:360px;order:-1}
+  .stones svg:not(.leaf){width:240px;bottom:10px}
+  .steam{bottom:190px}
+  .progs{grid-template-columns:1fr 1fr}
+  .panel,.course{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){border-left:0}
+  .strip div{border-top:1px solid var(--line)}
+  .row{grid-template-columns:40px 1fr auto}
+  .row .go{display:none}
+  section{padding:80px 0}
+  .gift{padding:40px 26px}
+  .nav .btn{display:none}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .hero{padding-top:30px}
+}
+@media (max-width:560px){.progs{gap:10px}.prog{min-height:180px;padding:18px 16px;border-radius:18px}.prog h3{font-size:22px;margin-top:10px}.prog .price{font-size:22px}.prog .arrow{width:34px;height:34px}.prog .tag{font-size:9px;letter-spacing:.14em}.hero-cta .phone{margin:0}}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>Концепт сайта</b> для спа-салона «АРАКС» · подготовила Диана · это демо, не официальный сайт салона</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><small>спа-салон</small><span>АРАКС</span></a>
+    <nav class="menu">
+      <a href="#programs">Спа-программы</a>
+      <a href="#massage">Массажи</a>
+      <a href="#together">Вдвоём и втроём</a>
+      <a href="#course">Коррекция фигуры</a>
+      <a href="#gift">Сертификаты</a>
+      <a href="#book">Контакты</a>
+    </nav>
+    <a href="#book" class="btn fill">Записаться</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rv">Хаммам · массаж · спа-ритуалы · Вологда</div>
+      <h1 class="rv">Место, куда<em>возвращаются</em>за состоянием</h1>
+      <p class="lead rv">Тёплый пар хаммама, бережные прикосновения и натуральные материалы. Здесь нет спешки и лишнего шума — только вы, тепло и забота в каждой детали.</p>
+      <div class="hero-cta rv">
+        <a href="#book" class="btn fill">Записаться на ритуал</a>
+        <a href="#programs" class="btn">Выбрать программу</a>
+        <a href="tel:+79915455466" class="phone">+7 (991) 545-54-66</a>
+      </div>
+      <div class="rating rv"><b>5,0</b><div><div class="stars">★★★★★</div>52 отзыва во ВКонтакте</div></div>
+    </div>
+    <div class="stones rv" aria-hidden="true">
+      <svg class="leaf" viewBox="0 0 120 160"><path d="M10 150 C 30 90, 60 40, 110 10" stroke="#7f8a62" stroke-width="2" fill="none"/>
+        <g fill="#6f7b55" opacity=".9"><ellipse cx="40" cy="100" rx="18" ry="7" transform="rotate(-50 40 100)"/><ellipse cx="58" cy="72" rx="17" ry="6.5" transform="rotate(-35 58 72)"/><ellipse cx="78" cy="48" rx="15" ry="6" transform="rotate(-25 78 48)"/><ellipse cx="96" cy="28" rx="12" ry="5" transform="rotate(-15 96 28)"/>
+        <ellipse cx="28" cy="120" rx="16" ry="6" transform="rotate(-85 28 120)"/><ellipse cx="50" cy="86" rx="15" ry="6" transform="rotate(-80 50 86)"/></g></svg>
+      <div class="steam"><i></i><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 380 330">
+        <defs>
+          <radialGradient id="st" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#5a524b"/><stop offset=".55" stop-color="#2b2622"/><stop offset="1" stop-color="#151210"/></radialGradient>
+          <radialGradient id="st2" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#4c443d"/><stop offset=".6" stop-color="#25201c"/><stop offset="1" stop-color="#110e0c"/></radialGradient>
+          <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a77c" stop-opacity=".35"/><stop offset="1" stop-color="#c9a77c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="190" cy="312" rx="180" ry="18" fill="url(#pool)"/>
+        <ellipse cx="190" cy="268" rx="150" ry="46" fill="url(#st)"/>
+        <ellipse cx="185" cy="198" rx="118" ry="38" fill="url(#st2)"/>
+        <ellipse cx="195" cy="138" rx="90" ry="31" fill="url(#st)"/>
+        <ellipse cx="188" cy="88" rx="62" ry="24" fill="url(#st2)"/>
+        <ellipse cx="192" cy="48" rx="38" ry="16" fill="url(#st)"/>
+        <ellipse cx="180" cy="40" rx="14" ry="4" fill="#fff" opacity=".07"/>
+        <ellipse cx="170" cy="126" rx="30" ry="6" fill="#fff" opacity=".05"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Окружное ш., 32Б</b>Вологда, вход со стороны шоссе</div>
+    <div><b>до 21:00</b>принимаем по предварительной записи</div>
+    <div><b>от 1 700 ₽</b>массажи и уход</div>
+    <div><b>2–3 гостя</b>программы для пар и подруг</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <p class="quote rv">«Наши процедуры — это не просто массажи и уход за телом. Это аккуратное <em>возвращение к себе</em>: лёгкость в теле, тишина в голове и чувство полноты внутри.»</p>
+      <div class="about-text rv">
+        <p>«АРАКС» — место, где тело отдыхает, а душа наполняется гармонией. Мы создаём особую атмосферу: тёплый пар хаммама, бережные прикосновения, натуральные материалы и ритуалы, которые помогают замедлиться и глубоко выдохнуть.</p>
+        <p>Мы работаем по предварительной записи — чтобы ничто не нарушало ваш покой.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><span class="n">01</span><h3>Тепло хаммама</h3><p>Мягкий пар прогревает и готовит тело к процедурам.</p></div>
+      <div class="pillar rv"><span class="n">02</span><h3>Бережные руки</h3><p>Мастера, которые чувствуют, сколько и какой заботы нужно именно вам.</p></div>
+      <div class="pillar rv"><span class="n">03</span><h3>Тишина и время</h3><p>Только по записи — без очередей, спешки и посторонних.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="rv">Спа-<em>программы</em></h2><p class="rv">Ритуалы для одного гостя — от короткой паузы до полного перерождения.</p></div>
+    <div class="progs">
+      <a href="#book" data-prog="Ритуал покоя" class="prog rv"><span class="tag">спа-программа</span><h3>Ритуал покоя</h3><div class="foot"><div class="price">2 900 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Базальтовый массаж" class="prog rv"><span class="tag">спа-программа</span><h3>Базальтовый массаж</h3><div class="foot"><div class="price">3 400 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Лёгкость тела" class="prog rv"><span class="tag">спа-программа</span><h3>Лёгкость тела</h3><div class="foot"><div class="price">3 500 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Медовая сладость" class="prog rv"><span class="tag">спа-программа</span><h3>Медовая сладость</h3><div class="foot"><div class="price">3 500 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Внутренний свет" class="prog rv"><span class="tag">спа-программа</span><h3>Внутренний свет</h3><div class="foot"><div class="price">3 800 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Перерождение" class="prog rv"><span class="tag">спа-программа</span><h3>Перерождение</h3><div class="foot"><div class="price">4 300 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Плавное обновление" class="prog rv"><span class="tag">спа-программа</span><h3>Плавное обновление</h3><div class="foot"><div class="price">4 600 ₽</div><span class="arrow">→</span></div></a>
+      <a href="#book" data-prog="Шёлковое прикосновение" class="prog rv"><span class="tag">спа-программа</span><h3>Шёлковое прикосновение</h3><div class="foot"><div class="price">6 100 ₽</div><span class="arrow">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="massage">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="rv">Массажи</h2><p class="rv">Классические техники и уход — когда хочется точечно снять напряжение или поработать с телом.</p></div>
+    <div class="list">
+      <a href="#book" data-prog="Классический массаж" class="row rv"><span class="i">i</span><h3>Классический массаж</h3><span class="price">1 700–3 000 ₽</span><span class="go">записаться →</span></a>
+      <a href="#book" data-prog="Скульптурный массаж лица" class="row rv"><span class="i">ii</span><h3>Скульптурный массаж лица</h3><span class="price">1 700 ₽</span><span class="go">записаться →</span></a>
+      <a href="#book" data-prog="Массаж горячими камнями" class="row rv"><span class="i">iii</span><h3>Массаж горячими камнями</h3><span class="price">2 300 ₽</span><span class="go">записаться →</span></a>
+      <a href="#book" data-prog="Лимфодренажный массаж" class="row rv"><span class="i">iv</span><h3>Лимфодренажный массаж</h3><span class="price">2 600 ₽</span><span class="go">записаться →</span></a>
+      <a href="#book" data-prog="Антицеллюлитный массаж" class="row rv"><span class="i">v</span><h3>Антицеллюлитный массаж</h3><span class="price">2 600 ₽</span><span class="go">записаться →</span></a>
+      <a href="#book" data-prog="Медовый массаж" class="row rv"><span class="i">vi</span><h3>Медовый массаж</h3><span class="price">2 700 ₽</span><span class="go">записаться →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="together" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="rv">Вдвоём <em>и втроём</em></h2><p class="rv">Спа-свидание, вечер с подругой или девичник — разделить тишину и тепло с близкими.</p></div>
+    <div class="tabs rv">
+      <button class="tab on" data-t="date">Для свиданий</button>
+      <button class="tab" data-t="friends">Для подружек</button>
+      <button class="tab" data-t="two">Для двоих</button>
+      <button class="tab" data-t="three">Для троих</button>
+    </div>
+    <div class="panel on" data-p="date">
+      <div class="duo"><div class="who">для двоих · свидание</div><h3>Спа Романтика</h3><div class="price">8 300 ₽</div></div>
+      <div class="duo"><div class="who">для двоих · свидание</div><h3>Двойная Гармония</h3><div class="price">7 600 ₽</div></div>
+      <div class="duo"><div class="who">для двоих · свидание</div><h3>Спокойствие для двоих</h3><div class="price">6 800 ₽</div></div>
+      <div class="duo"><div class="who">для двоих · свидание</div><h3>Парная Нежность</h3><div class="price">5 800 ₽</div></div>
+    </div>
+    <div class="panel" data-p="friends">
+      <div class="duo"><div class="who">для подружек</div><h3>Перерождение для двоих</h3><div class="price">12 200 ₽</div></div>
+      <div class="duo"><div class="who">для подружек</div><h3>Обновление для двоих</h3><div class="price">8 600 ₽</div></div>
+      <div class="duo"><div class="who">для подружек</div><h3>Парное Сияние</h3><div class="price">7 600 ₽</div></div>
+      <div class="duo"><div class="who">для подружек</div><h3>Медовая Сладость для двоих</h3><div class="price">7 000 ₽</div></div>
+      <div class="duo"><div class="who">для подружек</div><h3>Спа Синергия</h3><div class="price">5 800 ₽</div></div>
+    </div>
+    <div class="panel" data-p="two">
+      <div class="duo"><div class="who">для двоих</div><h3>Пауза для двоих</h3><div class="price">8 300 ₽</div></div>
+      <div class="duo"><div class="who">для двоих</div><h3>Лёгкость для двоих</h3><div class="price">7 000 ₽</div></div>
+    </div>
+    <div class="panel" data-p="three">
+      <div class="duo"><div class="who">для троих</div><h3>Девичье сияние</h3><div class="price">12 900 ₽</div></div>
+      <div class="duo"><div class="who">для троих</div><h3>Спа-девичник</h3><div class="price">11 400 ₽</div></div>
+      <div class="duo"><div class="who">для троих</div><h3>Покой для троих</h3><div class="price">8 700 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="rv">Коррекция <em>фигуры</em></h2><p class="rv">Курсы, чтобы результат был заметным и закреплённым. Абонементы — по договорённости.</p></div>
+    <div class="course">
+      <div class="c-card rv"><span class="tag">курс</span><h3>Мягкий старт</h3><p class="muted">Для тех, кто начинает</p><div class="price">10 000 ₽</div></div>
+      <div class="c-card hl rv"><span class="tag">курс</span><h3>Коррекция и тонус</h3><p class="muted">Золотая середина</p><div class="price">12 000 ₽</div></div>
+      <div class="c-card rv"><span class="tag">курс</span><h3>Глубокая коррекция</h3><p class="muted">Максимальная программа</p><div class="price">16 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gift" style="padding-top:0">
+  <div class="wrap">
+    <div class="gift rv">
+      <div>
+        <div class="eyebrow">подарок</div>
+        <h2 style="margin:22px 0 18px">Подарите <em>состояние</em></h2>
+        <p class="muted" style="max-width:420px;margin-bottom:30px">Подарочный сертификат на любую сумму или на конкретную программу. Красиво оформим и подскажем, что выбрать.</p>
+        <a href="#book" data-prog="Подарочный сертификат" class="btn fill">Заказать сертификат</a>
+      </div>
+      <div class="card-gift"><div class="logo"><small style="color:#5a4632">спа-салон</small><span>АРАКС</span></div><div class="sum">подарочный сертификат</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:var(--bg2)">
+  <div class="wrap rev">
+    <div class="big-rate rv">5,0 <span>из 5</span></div>
+    <div class="rv">
+      <div class="stars" style="font-size:20px">★★★★★</div>
+      <h2 style="margin:18px 0 16px">52 отзыва <em>во ВКонтакте</em></h2>
+      <p class="muted" style="max-width:460px;margin-bottom:28px">Здесь появятся настоящие отзывы гостей — подтянем их из ВКонтакте и Яндекс Карт.</p>
+      <a href="https://vk.ru/spaaraks" target="_blank" rel="noopener" class="btn">Читать отзывы</a>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <div class="contacts">
+      <h2 class="rv">Запишитесь <em>на ритуал</em></h2>
+      <p class="muted rv" style="margin-top:18px;max-width:420px">Оставьте контакт — администратор перезвонит, подберёт программу и удобное время.</p>
+      <dl class="rv">
+        <div><dt>Телефон</dt><dd><a href="tel:+79915455466">+7 (991) 545-54-66</a></dd></div>
+        <div><dt>Адрес</dt><dd><a href="https://yandex.ru/maps/?text=%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D0%9E%D0%BA%D1%80%D1%83%D0%B6%D0%BD%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2032%D0%91" target="_blank" rel="noopener">Вологда, Окружное шоссе, 32Б</a></dd></div>
+        <div><dt>Время</dt><dd>до 21:00, по записи</dd></div>
+        <div><dt>Мы во ВКонтакте</dt><dd><a href="https://vk.ru/spaaraks" target="_blank" rel="noopener">vk.ru/spaaraks</a></dd></div>
+      </dl>
+    </div>
+    <form id="f" class="rv" novalidate>
+      <div class="fields">
+        <label for="n">Имя</label><input id="n" name="name" placeholder="Как к вам обращаться" required>
+        <label for="p">Телефон</label><input id="p" name="phone" type="tel" placeholder="+7" required>
+        <label for="s">Программа</label>
+        <select id="s" name="program">
+          <option>Помогите выбрать</option>
+          <optgroup label="Спа-программы"><option>Ритуал покоя</option><option>Базальтовый массаж</option><option>Лёгкость тела</option><option>Медовая сладость</option><option>Внутренний свет</option><option>Перерождение</option><option>Плавное обновление</option><option>Шёлковое прикосновение</option></optgroup>
+          <optgroup label="Массажи"><option>Классический массаж</option><option>Скульптурный массаж лица</option><option>Массаж горячими камнями</option><option>Лимфодренажный массаж</option><option>Антицеллюлитный массаж</option><option>Медовый массаж</option></optgroup>
+          <optgroup label="Вдвоём и втроём"><option>Программа для свидания</option><option>Программа для подружек</option><option>Программа для троих</option></optgroup>
+          <optgroup label="Другое"><option>Курс коррекции фигуры</option><option>Подарочный сертификат</option></optgroup>
+        </select>
+        <label for="d">Удобное время</label><input id="d" name="when" placeholder="Например, в субботу после 15:00">
+        <button class="btn fill" style="width:100%;justify-content:center;margin-top:6px">Отправить заявку</button>
+        <p class="muted" style="font-size:12px;margin-top:14px;text-align:center">Демо: в рабочей версии заявка сразу придёт администратору в Telegram, на почту и в Google Таблицу.</p>
+      </div>
+      <div class="ok"><h3>Спасибо!</h3><p class="muted">Это демо-версия — заявка никуда не отправлена.<br>На настоящем сайте администратор получил бы её через секунду.</p></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Спа-салон «АРАКС», Вологда</span>
+    <span>Концепт сайта · сделано Дианой · <a href="../" style="color:var(--sand)">сайты и лендинги</a></span>
+  </div>
+</footer>
+
+<a href="#book" class="btn fill mcta">Записаться</a>
+
+<script>
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t));
+});
+// preselect program
+const sel=document.getElementById('s');
+document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{
+  const v=a.dataset.prog; const o=[...sel.options].find(o=>o.text===v); if(o) sel.value=o.value||o.text;
+}));
+document.querySelectorAll('.duo').forEach(d=>{d.style.cursor='pointer';d.onclick=()=>{
+  const who=d.querySelector('.who').textContent; sel.value = /свидан/.test(who)?'Программа для свидания':/троих/.test(who)?'Программа для троих':'Программа для подружек';
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}});
+// demo form
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target; if(!f.name.value.trim()||f.phone.value.replace(/\D/g,'').length<10){f.phone.focus();f.phone.style.borderColor='#d97a5a';return;}
+  f.querySelector('.fields').style.display='none'; f.querySelector('.ok').style.display='block';
+});
+// hero parallax
+addEventListener('scroll',()=>{const y=scrollY;document.querySelector('.stones svg:last-of-type').style.transform=`translateX(-50%) translateY(${y*.08}px)`;},{passive:true});
+</script>
+</body>
+</html>
