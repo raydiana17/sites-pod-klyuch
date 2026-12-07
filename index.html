@@ -38,8 +38,13 @@ html[data-theme="dark"] .opt[aria-pressed="true"] .box{border-color:#111}
 html[data-theme="dark"] .opt[aria-pressed="true"] .box::after{background:#111}
 html[data-theme="dark"] .spectrum .lbls span:last-child{background:var(--yellow)}
 html[data-theme="dark"] .float-tg path,html[data-theme="dark"] .tg-card .plane path{stroke:#111}
-html[data-theme="dark"] :is(.logo,.mascot,.rider) > path{fill:var(--yellow);stroke:var(--yellow)}
-html[data-theme="dark"] .mascot .lid{fill:var(--yellow)}
+html[data-theme="dark"] :is(.logo,.rider) > path{fill:var(--yellow);stroke:var(--yellow)}
+/* mascot in dark: comic sticker — yellow body, dark seam, light offset shadow, shine */
+html[data-theme="dark"] .mascot > path:first-of-type{fill:var(--yellow);stroke:#121110;stroke-width:7}
+html[data-theme="dark"] .mascot{filter:drop-shadow(2px 2px 0 #f1efe8) drop-shadow(-2px -2px 0 #f1efe8) drop-shadow(2px -2px 0 #f1efe8) drop-shadow(-2px 2px 0 #f1efe8) drop-shadow(7px 8px 0 #f1efe8)}
+html[data-theme="dark"] .mascot .lid{fill:#121110}
+.mascot .shine{display:none}
+html[data-theme="dark"] .mascot .shine{display:inline}
 html[data-theme="dark"] .want:hover{background:#111;color:var(--yellow)}
 html[data-theme="dark"] .consent input{accent-color:var(--yellow)}
 html[data-theme="dark"] .spectrum .track{border-color:#f1efe8}
@@ -496,6 +501,7 @@ footer .paren{color:var(--yellow)}
         <svg class="mascot" viewBox="0 0 120 150" id="mascot">
           <!-- original mascot: a pointer cursor with eyes -->
           <path d="M14 6 L14 122 L42 96 L60 140 L82 131 L64 88 L104 88 Z" fill="#111" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
+          <g class="shine" fill="none" stroke="#fff6cc" stroke-linecap="round"><path d="M23 22 L23 52" stroke-width="5"/><path d="M23 61 L23 66" stroke-width="5"/><path d="M74 118 L78 127" stroke="#121110" stroke-width="4" opacity=".35"/></g>
           <g class="eye"><circle cx="34" cy="66" r="12" fill="#fff"/><circle class="pupil" cx="36" cy="67" r="5.5" fill="#111"/><rect class="lid" x="21" y="53" width="26" height="26" rx="13" fill="#111"/></g>
           <g class="eye"><circle cx="64" cy="73" r="12" fill="#fff"/><circle class="pupil" cx="66" cy="74" r="5.5" fill="#111"/><rect class="lid" x="51" y="60" width="26" height="26" rx="13" fill="#111"/></g>
         </svg>
