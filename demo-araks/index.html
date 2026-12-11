@@ -268,15 +268,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- первый экран: без ИИ-атрибутики ---------- */
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts/forum-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts/forum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Golos';font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos';font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Golos';font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos';font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+.hero,.navbar{--serif:'Forum',Georgia,serif;--sans:'Golos',system-ui,sans-serif;font-family:var(--sans)}
+.hero em{font-family:var(--serif);font-style:normal}
+/* слово АРАКС: сплошной цвет вместо градиента, буквы как на вывеске */
+.hero .word{font-family:var(--serif);font-weight:400;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f1ead9;letter-spacing:.16em}
+.hero .sub{font-family:var(--sans);font-style:normal;font-size:17px;color:var(--gold);letter-spacing:0}
+.hero h1{font-family:var(--serif)}
+.addr{font-size:15px;color:var(--muted);margin:0}
+/* луна без фиолетового неона */
+.moon{box-shadow:0 0 60px 6px rgba(241,217,171,.18)}
+/* кнопки: без капса, капсулы и пульсации */
+.hero .btn,.navbar .btn{text-transform:none;letter-spacing:0;font-size:15.5px;font-weight:500;border-radius:10px;animation:none;font-family:var(--sans)}
+.hero .btn.sage{background:#2b4436;color:#e4efe2;border-color:transparent}
+.hero .btn.sage:hover{background:#34503f}
+.hero .btn.ghost{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);border-radius:0;padding:14px 2px}
+/* подписи на фото вместо плашек */
+.cap-s{position:absolute;left:18px;top:16px;z-index:2;font-size:14px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero .meta{font-family:var(--sans)}
+.hero .meta b{font-family:var(--serif)}
+.mini .num,.mini h3{font-family:var(--serif)}
+.mark{box-shadow:none}
+.hero-main>div{position:relative}
+.mcta.btn.light{text-transform:none;letter-spacing:0;border-radius:10px;animation:none;font-family:"Golos",sans-serif;font-weight:500;font-size:16px}
+@media (max-width:640px){.addr{max-width:62%}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor-glow" aria-hidden="true"></div>
 <div class="petals" aria-hidden="true"></div>
 
-<div class="concept">Концепт сайта для спа-салона «АРАКС» · подготовила Диана · это демо, не официальный сайт салона</div>
 
 <div class="wrap navbar">
   <nav class="nav glass">
@@ -291,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="glass hero-main rv">
       <div class="moon" aria-hidden="true"></div>
       <div>
-        <span class="chip"><i></i>Вологда · Окружное шоссе, 32Б</span>
+        <p class="addr">Вологда, Окружное шоссе, 32Б</p>
         <div class="word">АРАКС</div>
         <div class="sub">спа-салон · хаммам · массаж</div>
         <h1>Место, куда <em class="lil">возвращаются</em> за&nbsp;состоянием</h1>
@@ -308,13 +337,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="photo hero-photo rv" data-par="0.06">
       <img src="img/massage.webp" alt="Массаж в спа-салоне АРАКС">
-      <span class="chip">бережные руки мастеров</span>
+      <span class="cap-s">бережные руки мастеров</span>
       <div class="cap glass">«Это аккуратное возвращение к себе: лёгкость в теле и тишина в голове»</div>
     </div>
     <div class="row3">
       <div class="glass mini rv"><div class="num lil">2–3</div><div><h3>гостя одновременно</h3><p>Программы для свиданий, подруг и девичников</p></div></div>
       <div class="glass mini rv"><div class="num sak">от 1 700 ₽</div><div><h3>массажи и уход</h3><p>Спа-программы, курсы и сертификаты</p></div></div>
-      <div class="photo rv" style="min-height:220px"><img src="img/logo.webp" alt="Вход в спа-салон АРАКС" style="object-position:center 30%"><span class="chip">вас уже ждут</span></div>
+      <div class="photo rv" style="min-height:220px"><img src="img/logo.webp" alt="Вход в спа-салон АРАКС" style="object-position:center 30%"><span class="cap-s">вход в салон</span></div>
     </div>
   </div>
 </header>
@@ -543,7 +572,7 @@ const par=[...document.querySelectorAll('[data-par]')], moon=document.querySelec
 addEventListener('scroll',()=>{const y=scrollY; bg.style.transform=`scale(1.1) translateY(${y*-.03}px)`; if(moon) moon.style.transform=`translateY(${y*.15}px)`;
   par.forEach(p=>{const r=p.getBoundingClientRect(); const img=p.querySelector('img'); if(img) img.style.translate=`0 ${(r.top-innerHeight/2)*-p.dataset.par}px`;});},{passive:true});
 const glow=document.querySelector('.cursor-glow');
-if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});} else glow.style.display='none';
+if(glow&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});} else if(glow) glow.style.display='none';
 
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const f=e.target;
   if(!f.name.value.trim()){f.name.focus();f.name.style.borderColor='#f08aa6';return;}
