@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полынь — цветочная мастерская в Москве</title>
+<meta name="description" content="Сезонные букеты, подписка на цветы и оформление событий. Доставка по Москве за 2 часа.">
+<link rel="preload" href="fonts/noto-serif-display-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#">Полынь<i>.</i></a>
+  <nav class="nav" id="nav">
+    <a href="#buket">Букеты</a>
+    <a href="#podpiska">Подписка</a>
+    <a href="#uslugi">Свадьбы и события</a>
+    <a href="#o-nas">Мастерская</a>
+  </nav>
+  <button class="cart" type="button" aria-label="Корзина"><span>Корзина</span><b id="cartN">0</b></button>
+  <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+  </button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-meta"><span>Цветочная мастерская · Москва, Покровка, 14</span><span>Сегодня собираем до 21:00</span></div>
+  <h1>
+    <span class="ln"><span>Цветы <span class="chip"><img src="img/g2.webp" alt=""></span></span></span>
+    <span class="ln"><span>без <em>повода</em></span></span>
+    <span class="ln"><span>тоже считаются</span></span>
+  </h1>
+  <figure class="hero-photo">
+    <img src="img/hero.webp" alt="Флорист собирает букет с ветками и тёмными цветами" data-par="0.12">
+    <figcaption>Букет «Сумерки», 6 800 ₽</figcaption>
+  </figure>
+  <div class="hero-foot">
+    <p>Собираем сезонные букеты из того, что сегодня утром привезли с рынка. Без пластика, без лишней упаковки, с запиской вашим почерком.</p>
+    <a class="btn" href="#buket">Выбрать букет
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Пионы с 15 мая</span><span>Доставка за 2 часа</span><span>Сухоцветы, которые стоят год</span><span>Свадебная флористика</span><span>Подписка от 3 900 ₽</span>
+  <span>Пионы с 15 мая</span><span>Доставка за 2 часа</span><span>Сухоцветы, которые стоят год</span><span>Свадебная флористика</span><span>Подписка от 3 900 ₽</span>
+</div></div>
+
+<section class="hs" id="buket">
+  <div class="hs-stick">
+    <div class="head">
+      <h2>Букеты<br><em>этой недели</em></h2>
+      <p>Каждую пятницу меняем витрину. Если букет закончился, соберём похожий из того, что есть.</p>
+    </div>
+    <div class="track" id="track">
+      <article class="card"><div class="ph"><img src="img/g1.webp" alt="Персиковые розы и гвоздики в стеклянной вазе" loading="lazy"><button class="add" type="button" data-name="Абрикосовый сад">В корзину</button></div>
+        <h3>Абрикосовый сад</h3><div class="row"><span>Кустовые розы, гвоздика, эвкалипт</span><b>5 400 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g2.webp" alt="Белые маки в тонкой вазе" loading="lazy"><button class="add" type="button" data-name="Маки">В корзину</button></div>
+        <h3>Маки</h3><div class="row"><span>Исландский мак, 9 стеблей</span><b>3 200 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g3.webp" alt="Пышный букет из маттиолы и ромашек" loading="lazy"><button class="add" type="button" data-name="Облако">В корзину</button></div>
+        <h3>Облако</h3><div class="row"><span>Маттиола, ромашка, диантус</span><b>7 900 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g4.webp" alt="Маленький букет сухоцветов в персиковой бумаге" loading="lazy"><button class="add" type="button" data-name="Комплимент">В корзину</button></div>
+        <h3>Комплимент</h3><div class="row"><span>Сухоцветы, стоит до года</span><b>1 900 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g5.webp" alt="Розовые пионы в керамической вазе" loading="lazy"><button class="add" type="button" data-name="Пыльная роза">В корзину</button></div>
+        <h3>Пыльная роза</h3><div class="row"><span>Пионовидные розы, керамика в подарок</span><b>8 500 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g6.webp" alt="Большой букет розовых роз в белой бумаге" loading="lazy"><button class="add" type="button" data-name="Свидание">В корзину</button></div>
+        <h3>Свидание</h3><div class="row"><span>Роза Мисс Пигги, лимониум</span><b>6 200 ₽</b></div></article>
+      <article class="card"><div class="ph"><img src="img/g7.webp" alt="Оранжевые розы и тюльпаны в банке" loading="lazy"><button class="add" type="button" data-name="Мандарин">В корзину</button></div>
+        <h3>Мандарин</h3><div class="row"><span>Тюльпаны, львиный зев, розы</span><b>4 700 ₽</b></div></article>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="sec mf" id="o-nas">
+  <div class="mf-photos">
+    <figure class="reveal"><img src="img/ed1.webp" alt="Флористка подрезает стебли в мастерской" loading="lazy" data-par="0.06"></figure>
+    <figure class="reveal"><img src="img/ed2.webp" alt="Тёмный букет с анемонами и протеей" loading="lazy"></figure>
+  </div>
+  <div class="mf-text">
+    <span class="idx">О мастерской</span>
+    <p class="big" id="manifest">Мы не держим холодильник на сто роз. Утром едем на рынок, днём собираем, вечером всё уезжает к вам. Поэтому букет живёт две недели, а не три дня, и пахнет цветами, а не складом.</p>
+    <div class="sign"><div><b>Аня и Вера</b>основательницы «Полыни»</div></div>
+    <dl class="facts">
+      <div><dt>2 часа</dt><dd>от заказа до двери по Москве</dd></div>
+      <div><dt>14 дней</dt><dd>столько обычно стоит наш букет</dd></div>
+      <div><dt>0 г</dt><dd>плёнки и пластика в упаковке</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="uslugi" style="padding-top:0">
+  <div class="head"><h2>Что ещё<br><em>умеем</em></h2><p>Наведите на строку, чтобы посмотреть, как это выглядит.</p></div>
+  <ul class="srv" id="srv">
+    <li><a href="#buket" data-img="img/srv-dostavka.webp"><span class="thumb"><img src="img/srv-dostavka.webp" alt="" loading="lazy"></span><span class="n">01</span><h3>Букет с доставкой</h3><span class="pr">от 1 900 ₽</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="#podpiska" data-img="img/srv-podpiska.webp"><span class="thumb"><img src="img/srv-podpiska.webp" alt="" loading="lazy"></span><span class="n">02</span><h3>Цветы по подписке</h3><span class="pr">от 3 900 ₽ в месяц</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="#uslugi" data-img="img/srv-masterskaya.webp"><span class="thumb"><img src="img/srv-masterskaya.webp" alt="" loading="lazy"></span><span class="n">03</span><h3>Свадьбы и события</h3><span class="pr">смета за 1 день</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="#uslugi" data-img="img/srv-mk.webp"><span class="thumb"><img src="img/srv-mk.webp" alt="" loading="lazy"></span><span class="n">04</span><h3>Мастер-классы</h3><span class="pr">по субботам, 3 500 ₽</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
+  <div class="peek" id="peek" aria-hidden="true"><img src="img/srv-dostavka.webp" alt=""></div>
+</section>
+
+<section class="sec sub" id="podpiska">
+  <div class="sub-photo"><img src="img/srv-podpiska.webp" alt="Цветочный рынок: вёдра с розами и тюльпанами" loading="lazy" data-par="0.1"></div>
+  <div>
+    <div class="head" style="margin-bottom:34px"><h2>Цветы<br><em>по подписке</em></h2></div>
+    <form class="calc" id="calc" onsubmit="return false">
+      <fieldset><legend>Как часто привозить</legend><div class="seg">
+        <label><input type="radio" name="f" value="4"><span>Каждую неделю</span></label>
+        <label><input type="radio" name="f" value="2" checked><span>Раз в две недели</span></label>
+        <label><input type="radio" name="f" value="1"><span>Раз в месяц</span></label>
+      </div></fieldset>
+      <fieldset><legend>Размер букета</legend><div class="seg">
+        <label><input type="radio" name="s" value="2400"><span>Для кухни</span></label>
+        <label><input type="radio" name="s" value="3600" checked><span>Для гостиной</span></label>
+        <label><input type="radio" name="s" value="5600"><span>Для офиса</span></label>
+      </div></fieldset>
+      <div class="total">
+        <div><small id="per">2 доставки · 3 600 ₽ за букет</small><strong id="sum">6 840 ₽</strong><small>в месяц, со скидкой 5%</small></div>
+        <a class="btn" href="#podpiska">Оформить подписку
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-cta">Не знаете, что выбрать?<br><a href="#top">Напишите нам</a>, соберём по фото человека.</div>
+    <div><h4>Адрес</h4>Москва, Покровка, 14<br>каждый день 9:00–21:00</div>
+    <div><h4>Связаться</h4><a href="#top">+7 (000) 000-00-00</a><br><a href="#top">Телеграм</a></div>
+    <div><h4>Покупателям</h4><a href="#top">Доставка и оплата</a><br><a href="#top">Уход за букетом</a></div>
+  </div>
+  <div class="word" aria-hidden="true">Полынь<i>.</i></div>
+  <div class="legal"><span>Демо-сайт. Фото: Unsplash</span><span>© 2026 «Полынь»</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
