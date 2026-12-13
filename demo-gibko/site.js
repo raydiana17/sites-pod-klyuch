@@ -6,11 +6,13 @@
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); };
 
   /* меняющееся слово в заголовке */
-  const rs = $$('#rot span'); let ri = 0;
+  const rot = $('#rot'), rs = $$('#rot span'); let ri = 0;
+  const fitRot = () => { const pad = parseFloat(getComputedStyle(rot).paddingLeft) * 2; rot.style.width = (rs[ri].scrollWidth + pad) + 'px'; };
+  addEventListener('load', fitRot); addEventListener('resize', fitRot); document.fonts && document.fonts.ready.then(fitRot); fitRot();
   setInterval(() => {
     const cur = rs[ri]; ri = (ri + 1) % rs.length; const nx = rs[ri];
     cur.classList.remove('on'); cur.classList.add('out');
-    nx.classList.remove('out'); nx.classList.add('on');
+    nx.classList.remove('out'); nx.classList.add('on'); fitRot();
     setTimeout(() => cur.classList.remove('out'), 700);
   }, 2200);
 
