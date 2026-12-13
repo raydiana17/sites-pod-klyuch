@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: raydiana17/sites-pod-klyuch
+  branch: main
+
+media_folder: demo-detektiv/content/media
+public_folder: /sites-pod-klyuch/demo-detektiv/content/media
+
+collections:
+  - name: stati
+    label: Статьи
+    label_singular: статью
+    folder: demo-detektiv/content/stati
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{url}}"
+    identifier_field: title
+    summary: "{{title}} · {{direction}}"
+    fields:
+      - { name: title, label: Заголовок, widget: string }
+      - { name: url, label: Адрес страницы, hint: "Латиницей через дефис, например kak-vernut-dengi", widget: string, pattern: ['^[a-z0-9-]+$', 'Только латиница, цифры и дефис'] }
+      - { name: direction, label: Раздел, widget: select, options: [Детектив, Юрист], default: Юрист }
+      - { name: minutes, label: Минут на чтение, widget: number, value_type: int, default: 5 }
+      - { name: featured, label: Показывать первой в списке, widget: boolean, default: false, required: false }
+      - { name: lead, label: Короткое описание, widget: text }
+      - { name: body, label: Текст статьи, widget: markdown, hint: "Подзаголовки ставьте кнопкой H2 — из них соберётся оглавление" }
+
+  - name: site
+    label: Цены и контакты
+    files:
+      - name: services
+        label: Детективные услуги и цены
+        file: demo-detektiv/content/services.json
+        format: json
+        fields:
+          - name: items
+            label: Услуги
+            label_singular: услугу
+            widget: list
+            summary: "{{name}} — {{price}}"
+            fields:
+              - { name: name, label: Услуга, widget: string }
+              - { name: result, label: Что получит клиент, widget: string }
+              - { name: term, label: Срок, widget: string }
+              - { name: price, label: Стоимость, hint: "Например: от 15 000 ₽. Пусто — на сайте будет прочерк", widget: string, required: false }
+      - name: settings
+        label: Название и контакты
+        file: demo-detektiv/content/settings.json
+        format: json
+        fields:
+          - { name: name, label: Название, widget: string }
+          - { name: tagline, label: Подпись под названием, widget: string }
+          - { name: phone, label: Телефон, widget: string }
+          - { name: license, label: Номер лицензии, widget: string, required: false }
+          - { name: inn, label: ИНН, widget: string, required: false }
