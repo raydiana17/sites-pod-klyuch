@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гибко — студия пилатеса и стретчинга в Москве</title>
+<meta name="description" content="Пилатес на реформерах, стретчинг и здоровая спина в группах до 12 человек. Первое занятие бесплатно.">
+<link rel="preload" href="fonts/geologica-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-cut.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cur" id="cur"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c4 6 4 9 0 13s-4 7 0 13M2 15c6-4 9-4 13 0s7 4 13 0" fill="none" stroke="#121212" stroke-width="3.4" stroke-linecap="round"/></svg>
+    гибко</a>
+  <nav class="menu" id="menu">
+    <a href="#napravleniya"><span data-t="Направления">Направления</span></a>
+    <a href="#studiya"><span data-t="Студия">Студия</span></a>
+    <a href="#abonementy"><span data-t="Абонементы">Абонементы</span></a>
+    <a href="#otzyvy"><span data-t="Отзывы">Отзывы</span></a>
+  </nav>
+  <a class="btn btn-lime" href="#zapis">Пробное за 0 ₽<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="hero-l">
+    <div class="social">
+      <div class="ava"><i style="background-image:url(img/window.webp);background-position:60% 30%"></i><i style="background-image:url(img/home.webp);background-position:40% 25%"></i><i style="background-image:url(img/bw.webp);background-position:55% 40%"></i><i class="plus">+4K</i></div>
+      <span><b>4 800 человек</b> уже тянутся с нами</span>
+    </div>
+    <h1>
+      <span class="row">Тело станет</span>
+      <span class="row"><span class="rot" id="rot"><span class="on">гибким</span><span>сильным</span><span>лёгким</span><span>твоим</span></span></span>
+      <span class="row">за <span class="pic"><img src="img/reformer.webp" alt=""></span> 8 недель</span>
+    </h1>
+    <p class="lead">Пилатес на реформерах и стретчинг в группах до 12 человек. Тренер видит каждого, поправляет технику и не даёт сачковать.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink magnet" href="#zapis">Записаться на пробное<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn-ghost" href="#napravleniya">Направления</a>
+    </div>
+  </div>
+
+  <div class="hero-r" id="stage">
+    <div class="stage">
+      <div class="disc" data-depth="6"></div>
+      <svg class="orbit" viewBox="0 0 720 720" aria-hidden="true" data-depth="10"><ellipse cx="360" cy="400" rx="345" ry="150" transform="rotate(-14 360 400)"/></svg>
+      <img class="hero-cut" src="img/hero-cut.webp" alt="Тренер студии тянет руки вперёд" data-depth="-8">
+    </div>
+    <div class="float f-slot" data-depth="22">
+      <small><span>Сегодня · 19:30</span><span>зал 2</span></small>
+      <b>Реформер. Базовый</b>
+      <div class="bar"><i></i></div>
+      <div class="row"><span>Осталось <strong id="seats">2 места</strong></span><button type="button" id="slotBtn">Занять</button></div>
+    </div>
+    <div class="float f-rate" data-depth="30">
+      <strong>4,9</strong>
+      <div><div class="stars">★★★★★</div><small>812 отзывов<br>на Яндекс Картах</small></div>
+    </div>
+    <div class="float f-sticker" data-depth="14">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><path id="circ" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">первое занятие · бесплатно · </textPath></text></svg>
+      <b>0 ₽</b>
+    </div>
+    <div class="float f-chip" data-depth="26"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></i>Спина скажет спасибо</div>
+  </div>
+</section>
+
+<div class="cross" aria-hidden="true">
+  <div class="band a"><div><span>Реформер</span><span>Стретчинг</span><span>Здоровая спина</span><span>Барре</span><span>Пилатес на коврике</span><span>Реформер</span><span>Стретчинг</span><span>Здоровая спина</span><span>Барре</span><span>Пилатес на коврике</span></div></div>
+  <div class="band b"><div><span>Группы до 12 человек</span><span>Первое занятие 0 ₽</span><span>Душ и полотенца</span><span>Группы до 12 человек</span><span>Первое занятие 0 ₽</span><span>Душ и полотенца</span></div></div>
+</div>
+
+<section class="sec wrap" id="napravleniya">
+  <div class="sec-head" data-r>
+    <h2>Выбери, как<br><span class="hl">тянуться</span></h2>
+    <div class="tags"><span class="tag">45–55 минут</span><span class="tag">с нуля</span><span class="tag">утро и вечер</span><span class="tag">без возраста</span></div>
+  </div>
+  <div class="fan" id="fan">
+    <article class="dcard c-lime"><div class="ph"><img src="img/reformer2.webp" alt="Занятие на реформере" loading="lazy"><span class="lbl">хит студии</span></div><h3>Реформер</h3><p>Тренажёр с пружинами: мышцы работают, суставы отдыхают</p></article>
+    <article class="dcard c-vio"><div class="ph"><img src="img/window.webp" alt="Стретчинг у окна" loading="lazy"><span class="lbl">гибкость</span></div><h3>Стретчинг</h3><p>Шпагат без боли и рывков, шаг за шагом</p></article>
+    <article class="dcard c-ink"><div class="ph"><img src="img/teal-cut.webp" alt="Девушка в наклоне" loading="lazy" style="object-fit:contain;background:#d4ff3a"><span class="lbl">энергия</span></div><h3>Барре</h3><p>Балетный станок, музыка и много пульса</p></article>
+    <article class="dcard c-pink"><div class="ph"><img src="img/back.webp" alt="Растяжка плеч" loading="lazy"><span class="lbl">для офиса</span></div><h3>Здоровая спина</h3><p>Для тех, кто сидит по 8 часов</p></article>
+    <article class="dcard c-sky"><div class="ph"><img src="img/group.webp" alt="Групповое занятие на ковриках" loading="lazy"><span class="lbl">мягко</span></div><h3>Мат-пилатес</h3><p>Классика на коврике, первый шаг для новичков</p></article>
+  </div>
+  <p class="fan-hint">Наведите на карточку</p>
+</section>
+
+<section class="sec wrap" id="studiya" style="padding-top:0">
+  <div class="sec-head" data-r><h2>Студия, куда<br><span class="hl">хочется</span> вернуться</h2><p class="lead">Покровка, 14. Три светлых зала, 12 реформеров, раздевалки с душем и чай после тренировки.</p></div>
+  <div class="bento">
+    <div class="tile t-chat" data-r>
+      <img src="img/studio.webp" alt="Зал студии с реформерами" loading="lazy">
+      <div class="bubbles" id="chat">
+        <div class="bub">Привет! Я ни разу не занималась, мне точно можно на реформер?<small>Катя · 18:02</small></div>
+        <div class="bub me">Конечно! Первое занятие тренер проведёт с вами отдельно, всё покажет<small>Гибко · 18:03</small></div>
+        <div class="bub"><div class="voice" id="voice"><button type="button" aria-label="Проиграть голосовое"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div class="wave" id="wave"></div><small style="margin:0">0:12</small></div></div>
+        <div class="bub me typing"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="tile t-num" data-r><strong data-count="12">0</strong><p>человек максимум в группе. Тренер успевает поправить каждого</p></div>
+    <div class="tile t-team" data-r>
+      <div class="ava"><i style="background-image:url(img/hero-cut.webp);background-position:50% 12%;background-size:180%"></i><i style="background-image:url(img/sit.webp);background-position:48% 45%;background-size:300%"></i><i style="background-image:url(img/home.webp);background-position:40% 25%"></i><i style="background-image:url(img/back2.webp);background-position:50% 30%"></i></div>
+      <div><h3>6 тренеров с медицинским образованием</h3><p>Реабилитологи и мастера спорта по фитнесу</p></div>
+    </div>
+    <div class="tile t-quiz" data-r>
+      <div>
+        <h3>Что хочется<br>от занятий?</h3>
+        <div class="opts" id="opts">
+          <button type="button" class="on" data-img="img/back.webp" data-t="Здоровая спина" data-d="2 раза в неделю, уже через месяц уйдут зажимы">Чтобы спина не ныла</button>
+          <button type="button" data-img="img/window.webp" data-t="Стретчинг" data-d="3 раза в неделю, шпагат обычно за 3–4 месяца">Сесть на шпагат</button>
+          <button type="button" data-img="img/reformer3.webp" data-t="Реформер" data-d="2–3 раза в неделю, тонус виден через 8 недель">Подтянуть тело</button>
+        </div>
+      </div>
+      <div class="answer" id="answer"><img src="img/back.webp" alt="" loading="lazy"><div class="res"><b>Здоровая спина</b>2 раза в неделю, уже через месяц уйдут зажимы</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="play" id="play" data-r>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div class="core"><h2>Что тебя ждёт<br>в <span class="hl in">«Гибко»</span></h2><p>Плашки можно таскать</p></div>
+    <div class="pill" style="left:6%;top:12%"><i style="background:var(--lime)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Утренние группы с 7:30</div>
+    <div class="pill" style="left:60%;top:8%"><i style="background:var(--pink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><path d="M4 20c4-1 6-4 8-8s4-7 8-8"/><circle cx="6" cy="6" r="2"/></svg></i>Растяжка после каждого занятия</div>
+    <div class="pill" style="left:3%;top:44%"><i style="background:var(--sky)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><path d="M7 4v16M17 4v16M3 12h18"/></svg></i>Душ, полотенца, фен</div>
+    <div class="pill" style="left:70%;top:40%"><i style="background:var(--violet)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></i>Заморозка абонемента</div>
+    <div class="pill" style="left:10%;top:76%"><i style="background:var(--lime)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></i>Запись в Telegram за 10 секунд</div>
+    <div class="pill" style="left:56%;top:78%"><i style="background:var(--pink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 20h8"/></svg></i>Чай и протеиновый бар</div>
+    <div class="pill" style="left:36%;top:22%"><i style="background:var(--sky)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i>Тренер на первом занятии</div>
+  </div>
+</section>
+
+<section class="sec wrap" id="abonementy" style="padding-top:0">
+  <div class="sec-head" data-r>
+    <h2>Абонементы <span class="hl">без</span><br>подвоха</h2>
+    <div class="switch" id="switch"><span class="knob" id="knob"></span><button type="button" class="on" data-mode="g">В группе</button><button type="button" data-mode="p">Персонально</button></div>
+  </div>
+  <div class="prices">
+    <div class="price" data-r data-tilt><h3>Попробовать</h3><div class="sum" data-g="4 900 ₽" data-p="9 900 ₽">4 900 ₽</div><div class="per" data-g="4 занятия · 1 месяц" data-p="2 занятия · 1 месяц">4 занятия · 1 месяц</div>
+      <ul><li>Любые направления</li><li>Первое занятие с тренером отдельно</li><li>Душ и полотенца</li></ul>
+      <a class="btn btn-ghost" href="#zapis">Выбрать<span>→</span></a></div>
+    <div class="price hit" data-r data-tilt><span class="badge">берут чаще всего</span><h3>Втянуться</h3><div class="sum" data-g="9 600 ₽" data-p="27 600 ₽">9 600 ₽</div><div class="per" data-g="12 занятий · 1,5 месяца" data-p="8 занятий · 2 месяца">12 занятий · 1,5 месяца</div>
+      <ul><li>Всё из «Попробовать»</li><li>Заморозка до 14 дней</li><li>Замер тела в начале и в конце</li><li>Гостевой визит для подруги</li></ul>
+      <a class="btn btn-ink" href="#zapis">Выбрать<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="price" data-r data-tilt><h3>Без лимита</h3><div class="sum" data-g="14 900 ₽" data-p="49 900 ₽">14 900 ₽</div><div class="per" data-g="безлимит · 1 месяц" data-p="16 занятий · 3 месяца">безлимит · 1 месяц</div>
+      <ul><li>Всё из «Втянуться»</li><li>Заморозка до 30 дней</li><li>Скидка 20% на персоналки</li></ul>
+      <a class="btn btn-ghost" href="#zapis">Выбрать<span>→</span></a></div>
+  </div>
+</section>
+
+<section class="sec wrap reviews" id="otzyvy" style="padding-top:0">
+  <div data-r>
+    <h2>Нам пишут<br><span class="hl">такое</span></h2>
+    <p class="lead" style="margin-top:20px">Карточки можно смахивать. Тянуть влево или вправо, как в приложении знакомств.</p>
+    <div class="deck-nav"><button type="button" id="next" aria-label="Следующий отзыв"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span id="cnt">1 / 4</span></div>
+  </div>
+  <div class="deck" id="deck">
+    <div class="rv c-lime"><p>«Полгода ходила к остеопату, а спину вылечил реформер. Теперь хожу как на праздник, два раза в неделю»</p><div class="who"><i style="background-image:url(img/home.webp);background-position:40% 25%"></i><div><b>Марина, 38</b>«Здоровая спина», 5 месяцев</div></div></div>
+    <div class="rv c-vio"><p>«Села на продольный шпагат к своему дню рождения. Тренер Лиза, вы волшебница»</p><div class="who"><i style="background-image:url(img/window.webp);background-position:60% 30%"></i><div><b>Даша, 27</b>«Стретчинг», 4 месяца</div></div></div>
+    <div class="rv c-pink"><p>«Боялась, что буду самой неуклюжей. Оказалось, тут все такие в первый раз, и никто не смотрит»</p><div class="who"><i style="background-image:url(img/bw.webp);background-position:55% 40%"></i><div><b>Оля, 31</b>«Мат-пилатес», 2 месяца</div></div></div>
+    <div class="rv c-sky"><p>«Записываюсь в Телеграме прямо из такси. Удобнее, чем в любом фитнес-клубе, где я была»</p><div class="who"><i style="background-image:url(img/sit.webp);background-position:48% 45%;background-size:300%"></i><div><b>Аня, 34</b>«Реформер», 8 месяцев</div></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="zapis">
+  <div class="final" data-r>
+    <div class="glow"></div>
+    <img class="cut" src="img/arch-cut.webp" alt="" loading="lazy">
+    <h2>Первое занятие<br><em>за наш счёт</em></h2>
+    <p>Оставьте номер, администратор напишет в Telegram и подберёт удобное время. Это займёт пару минут.</p>
+    <form class="form" id="form">
+      <label for="fn">Имя</label><input id="fn" name="name" placeholder="Как вас зовут" autocomplete="name" required>
+      <label for="fp">Телефон</label><input id="fp" name="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
+      <button class="btn btn-lime magnet" type="submit">Записаться<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </form>
+    <p class="small">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div class="foot-top">
+    <div><h4>Адрес</h4>Москва, Покровка, 14<br>м. Китай-город, 5 минут</div>
+    <div><h4>Часы</h4>Будни 7:30–22:00<br>Выходные 9:00–20:00</div>
+    <div><h4>Связаться</h4><a href="#zapis">+7 (000) 000-00-00</a><a href="#zapis">Telegram</a></div>
+    <div><h4>Ещё</h4><a href="#abonementy">Подарочные сертификаты</a><a href="#napravleniya">Корпоративным клиентам</a></div>
+  </div>
+  <div class="giant" aria-hidden="true">гибко</div>
+  <div class="legal"><span>Демо-сайт. Фото: Unsplash</span><span>© 2026 «Гибко»</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
