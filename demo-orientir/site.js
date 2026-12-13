@@ -29,7 +29,7 @@
   const top = $('#top'); let lastY = 0;
   addEventListener('scroll', () => {
     const y = scrollY; top.classList.toggle('solid', y > 40);
-    top.classList.toggle('hide', y > lastY && y > 400); lastY = y;
+    top.classList.toggle('hide', innerWidth > 900 && y > lastY && y > 400 && !$('#menu').classList.contains('open')); lastY = y;
   }, { passive: true });
 
   /* переключатель детектив/юрист */
@@ -41,7 +41,22 @@
     $('#form').who.value = n ? 'y' : 'd'; label();
   }
   btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => pick(+a.dataset.pick)));
+  /* главные кнопки открывают форму поверх страницы */
+  const pop = $('#pop'), pf = $('#popForm');
+  const plabel = () => { pf.querySelector('.ql').textContent = pf.who.value === 'y' ? 'Что случилось и какая сумма' : 'Кого или что нужно найти'; };
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => {
+    if (!pop.showModal) return; // старый браузер: просто якорь на форму внизу
+    e.preventDefault(); pf.who.value = a.dataset.open; plabel(); pop.showModal();
+    setTimeout(() => pf.contact.focus(), 50);
+  }));
+  $('#popX').addEventListener('click', () => pop.close());
+  pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+  pf.addEventListener('change', plabel);
+  pf.addEventListener('submit', e => { e.preventDefault(); if (!pf.reportValidity()) return; pop.close(); toast('Принято. Специалист ответит в течение 15 минут'); pf.reset(); plabel(); });
+  /* меню на телефоне */
+  const menu = $('#menu'), burger = $('#burger');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
 
   /* доска: нитки между булавками */
   const board = $('#board'), svg = $('#strings');

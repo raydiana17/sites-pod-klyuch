@@ -24,7 +24,7 @@
   function onScroll() {
     const y = scrollY;
     top.classList.toggle('solid', y > 40);
-    top.classList.toggle('hide', y > lastY && y > innerHeight * .8 && !$('#nav').classList.contains('open'));
+    top.classList.toggle('hide', innerWidth > 900 && y > lastY && y > innerHeight * .8 && !$('#nav').classList.contains('open'));
     lastY = y;
 
     if (desktop()) {

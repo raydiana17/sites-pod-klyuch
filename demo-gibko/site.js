@@ -42,7 +42,7 @@
   const nav = $('#nav'); let lastY = 0;
   addEventListener('scroll', () => {
     const y = scrollY;
-    nav.classList.toggle('hide', y > lastY && y > 300 && !$('#menu').classList.contains('open'));
+    nav.classList.toggle('hide', innerWidth > 900 && y > lastY && y > 300 && !$('#menu').classList.contains('open'));
     lastY = y;
   }, { passive: true });
   const menu = $('#menu'), burger = $('#burger');
