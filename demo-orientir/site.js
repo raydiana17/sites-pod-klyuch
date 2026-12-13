@@ -16,7 +16,7 @@
     if (!fine) { const k = (t - t0) / 1000; tx = .5 + Math.sin(k * .7) * .22; ty = .32 + Math.cos(k * .9) * .14; }
     cx += (tx - cx) * .12; cy += (ty - cy) * .12;
     torch.style.setProperty('--x', (cx * 100) + '%'); torch.style.setProperty('--y', (cy * 100) + '%');
-    torch.style.setProperty('--r', (fine ? 210 : 150) + 'px');
+    torch.style.setProperty('--r', (fine ? 330 : 210) + 'px');
     if (!reduce) requestAnimationFrame(loop);
   })(t0);
 
@@ -60,8 +60,23 @@
   }
   addEventListener('load', strings); addEventListener('resize', strings); strings();
 
-  /* снять гриф */
-  $$('.red-x').forEach(x => x.addEventListener('click', () => x.classList.toggle('open')));
+  /* лупа над документом: под стеклом гриф снимается */
+  const doc = $('#doc'), hid = doc.querySelector('.hidden'), glass = doc.querySelector('.glass');
+  hid.innerHTML = doc.querySelector('.layer').innerHTML;
+  function lens(x, y) {
+    glass.style.left = x + 'px'; glass.style.top = y + 'px';
+    hid.style.clipPath = `circle(82px at ${x}px ${y}px)`;
+  }
+  if (fine) {
+    doc.addEventListener('mousemove', e => { const r = doc.getBoundingClientRect(); lens(e.clientX - r.left, e.clientY - r.top); });
+    doc.addEventListener('mouseenter', () => doc.classList.add('on'));
+    doc.addEventListener('mouseleave', () => { doc.classList.remove('on'); hid.style.clipPath = 'circle(0 at 50% 50%)'; });
+  } else {
+    // на телефоне лупа сама скользит по строкам
+    doc.classList.add('on'); const s = performance.now();
+    (function walk(t) { const k = (t - s) / 1000, w = doc.clientWidth, h = doc.clientHeight;
+      lens(w * (.5 + Math.sin(k * .8) * .35), h * (.45 + Math.sin(k * .53) * .3)); requestAnimationFrame(walk); })(s);
+  }
 
   /* чек-лист */
   const checks = $$('#checks input');
