@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ориентир — частный детектив и юрист по мошенничеству</title>
+<meta name="description" content="Поиск людей, проверка контрагентов и помощь пострадавшим от мошенников. Консультация анонимно и бесплатно.">
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M17 17l7 7M11 6v10M6 11h10"/></svg>Ориентир</a>
+  <nav class="menu"><a href="#uslugi">Услуги</a><a href="#kak">Как работаем</a><a href="#obmanuli">Если обманули</a><a href="#svyaz">Связаться</a></nav>
+  <a class="call" href="#svyaz"><span>круглосуточно, анонимно</span><b>+7 (000) 000-00-00</b></a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-ph" id="torch">
+    <img class="dim" src="img/hero.webp" alt="">
+    <img class="lit" src="img/hero.webp" alt="Человек в шляпе и пальто, лицо скрыто в тени">
+  </div>
+  <div class="hint"><i></i>водите фонариком</div>
+  <div class="stamp" aria-hidden="true">Конфиденциально</div>
+  <div class="hero-in">
+    <div class="case" id="case" aria-label="Дело № 0147, Москва, открыто сегодня"></div>
+    <h1><span><i>Найдём</i></span><span><i>то, что</i></span><span><i>скрывают</i></span></h1>
+    <p class="lead">Частный детектив с лицензией и юрист по мошенничеству в одной команде. Ищем людей, проверяем партнёров и возвращаем деньги, украденные мошенниками.</p>
+    <div class="doors">
+      <a class="door" href="#uslugi" data-pick="0"><small>поиск, проверка, расследование</small><b>Нужен детектив <span>→</span></b></a>
+      <a class="door red" href="#obmanuli" data-pick="1"><small>вернуть деньги, подать заявление</small><b>Меня обманули <span>→</span></b></a>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div>
+  <span>Лицензия МВД</span><span>Только законные методы</span><span>Анонимная консультация</span><span>Договор и отчёт с доказательствами</span><span>Работаем по всей России</span>
+  <span>Лицензия МВД</span><span>Только законные методы</span><span>Анонимная консультация</span><span>Договор и отчёт с доказательствами</span><span>Работаем по всей России</span>
+</div></div>
+
+<section class="sec wrap" id="uslugi">
+  <div class="sec-head" data-r>
+    <div><div class="kicker">услуги</div><h2>Два направления.<br>Одна команда</h2></div>
+    <p>Детектив собирает факты, юрист превращает их в заявление, претензию или иск. Вам не нужно бегать между специалистами.</p>
+  </div>
+  <div class="switch" id="switch" role="tablist">
+    <i aria-hidden="true"></i>
+    <button type="button" class="on" role="tab" aria-selected="true" data-i="0">Детектив</button>
+    <button type="button" role="tab" aria-selected="false" data-i="1">Юрист</button>
+  </div>
+  <div class="panes">
+    <div class="pane in" data-pane="0">
+      <figure class="pane-ph"><img src="img/shadow.webp" alt="Детектив в шляпе в полумраке" loading="lazy"><figcaption>Частный детектив, лицензия № 000000</figcaption></figure>
+      <div class="rows">
+        <div class="row"><span class="n">01</span><div><h3>Поиск человека</h3><p>Актуальный адрес или контакты родственника, знакомого, должника</p></div><div class="meta"><b>от 15 000 ₽</b>от 3 дней</div></div>
+        <div class="row"><span class="n">02</span><div><h3>Проверка контрагента</h3><p>Отчёт о компании и директоре: суды, долги, связи, репутация</p></div><div class="meta"><b>от 9 000 ₽</b>1–2 дня</div></div>
+        <div class="row"><span class="n">03</span><div><h3>Проверка сотрудника</h3><p>Подтверждение опыта, образования и прошлых мест работы</p></div><div class="meta"><b>от 7 000 ₽</b>2–3 дня</div></div>
+        <div class="row"><span class="n">04</span><div><h3>Семейное расследование</h3><p>Факты с фото и видео, собранные законными способами</p></div><div class="meta"><b>по задаче</b>после встречи</div></div>
+        <div class="row"><span class="n">05</span><div><h3>Сбор информации для суда</h3><p>Материалы, которые можно приложить к делу</p></div><div class="meta"><b>по задаче</b>после встречи</div></div>
+      </div>
+    </div>
+    <div class="pane" data-pane="1" hidden>
+      <figure class="pane-ph"><img src="img/victim.webp" alt="Человек с телефоном в руке закрыл лицо ладонью" loading="lazy"><figcaption>Юрист по делам о мошенничестве</figcaption></figure>
+      <div class="rows">
+        <div class="row"><span class="n">01</span><div><h3>Заявление в полицию</h3><p>По ст. 159 УК РФ: с фактами, суммами и доказательствами, чтобы дело возбудили</p></div><div class="meta"><b>от 5 000 ₽</b>1 день</div></div>
+        <div class="row"><span class="n">02</span><div><h3>Претензия в банк</h3><p>Об оспаривании операции и возврате средств</p></div><div class="meta"><b>от 4 000 ₽</b>1 день</div></div>
+        <div class="row"><span class="n">03</span><div><h3>Жалоба в прокуратуру</h3><p>Если заявление не рассматривают или отказали без оснований</p></div><div class="meta"><b>от 4 000 ₽</b>1–2 дня</div></div>
+        <div class="row"><span class="n">04</span><div><h3>Иск о взыскании</h3><p>Когда известен получатель денег: готовим иск и ведём дело в суде</p></div><div class="meta"><b>от 25 000 ₽</b>по делу</div></div>
+        <div class="row"><span class="n">05</span><div><h3>Сопровождение дела</h3><p>Ходатайства, участие в следственных действиях, контроль сроков</p></div><div class="meta"><b>по договору</b>до результата</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="kak" style="padding-top:0">
+  <div class="sec-head" data-r>
+    <div><div class="kicker">как работаем</div><h2>Каждое дело —<br>на доске</h2></div>
+    <p>Четыре шага от первого звонка до отчёта. Наведите на карточку, чтобы рассмотреть.</p>
+  </div>
+  <div class="board" id="board">
+    <svg id="strings" aria-hidden="true"></svg>
+    <div class="note" style="left:3%;top:9%;transform:rotate(-4deg)"><span class="pin"></span><img src="img/sms.webp" alt="" loading="lazy"><div class="st">шаг 1 · бесплатно</div><h3>Анонимная консультация</h3><p>Расскажите, что случилось. Имя и номер можно не называть.</p></div>
+    <div class="note txt" style="left:27%;top:47%;transform:rotate(3deg)"><span class="pin"></span><div class="st">шаг 2 · в тот же день</div><h3>Договор и смета</h3><p>Фиксируем задачу, сроки и цену. Никаких «доплат по ходу».</p></div>
+    <div class="note" style="left:52%;top:6%;transform:rotate(-2deg)"><span class="pin"></span><img src="img/lens.webp" alt="" loading="lazy"><div class="st">шаг 3 · от 1 дня</div><h3>Сбор фактов</h3><p>Только законные методы: открытые источники, опросы, наблюдение.</p></div>
+    <div class="note" style="left:76%;top:42%;transform:rotate(5deg)"><span class="pin"></span><img src="img/typewriter.webp" alt="" loading="lazy"><div class="st">шаг 4 · итог</div><h3>Отчёт с доказательствами</h3><p>Фото, документы и выводы, которые можно нести в суд.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap dossier" style="padding-top:0">
+  <div data-r>
+    <div class="kicker">что вы получите</div>
+    <h2>Отчёт, а не<br>«нам кажется»</h2>
+    <p style="color:var(--mut);margin-top:24px;max-width:430px">Так выглядит фрагмент отчёта по поиску человека. Нажмите на чёрные полосы: снимем гриф.</p>
+  </div>
+  <div class="doc" data-r>
+    <h4>Отчёт по делу № 0147 <span>для клиента</span></h4>
+    <p>Объект: <span class="red-x">Смирнов Павел Андреевич, 1984 г. р.</span></p>
+    <p>Задача: установить фактическое место проживания.</p>
+    <p>Результат: проживает по адресу <span class="red-x">г. Тверь, ул. Советская, д. 12, кв. 40</span> с марта 2025 года.</p>
+    <p>Подтверждение: <span class="red-x">фото у подъезда, 3 эпизода; договор аренды через соседей</span>.</p>
+    <p>Контакт для связи: <span class="red-x">+7 (9**) ***-**-17, активен в мессенджерах</span>.</p>
+    <div class="sign"><span>Детектив: <span class="red-x">А. В. Орлов</span><br>Срок работы: 4 дня</span><span class="seal">Проверено</span></div>
+  </div>
+</section>
+
+<section class="sec wrap sos" id="obmanuli" style="padding-top:0">
+  <div>
+    <div class="sec-head" style="margin-bottom:36px" data-r><div><div class="kicker">если вас обманули сегодня</div><h2>Первые часы<br>решают многое</h2></div></div>
+    <ul class="checks" id="checks">
+      <li><label><input type="checkbox"><div><b>Позвоните в банк</b><span>Заблокируйте карту, попросите оспорить операцию и запишите номер обращения</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Сохраните всё</b><span>Скриншоты переписки, номера, ссылки, чеки переводов</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Никому не платите</b><span>Тем, кто обещает «вернуть деньги»: это вторая волна тех же мошенников</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Подайте заявление</b><span>Поможем составить его так, чтобы дело возбудили, а не отказали</span></div></label></li>
+    </ul>
+    <p class="prog" id="prog">Отмечено: <b>0 из 4</b></p>
+  </div>
+  <div class="sos-ph" data-r>
+    <img src="img/phone.webp" alt="Руки с телефоном в красно-синем свете" loading="lazy">
+    <div class="alert"><b>Юрист на связи 24/7</b>Позвоните сразу: в первые сутки банк ещё может остановить перевод</div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(80px,11vw,150px)">
+  <div class="facts" data-r>
+    <div><strong data-n="12">0</strong><span>лет в частном сыске и уголовных делах</span></div>
+    <div><strong data-n="1400"><i>0</i></strong><span>закрытых дел и проверок</span></div>
+    <div><strong data-n="83" data-s="%">0</strong><span>заявлений, по которым возбудили дело</span></div>
+    <div><img src="img/hat.webp" alt="Детектив приподнимает шляпу" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="final" id="svyaz">
+  <img src="img/street.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div data-r>
+      <div class="kicker">анонимно и бесплатно</div>
+      <h2>Расскажите,<br>что <em>случилось</em></h2>
+      <p class="l">Ответим в течение 15 минут. Можно не называть имя: для первой консультации достаточно описать ситуацию.</p>
+    </div>
+    <form class="form" id="form" data-r>
+      <div class="who">
+        <label><input type="radio" name="who" value="d" checked><span>Детектив</span></label>
+        <label><input type="radio" name="who" value="y"><span>Юрист</span></label>
+      </div>
+      <label class="field"><small>Как к вам обращаться (необязательно)</small><input name="name" autocomplete="name"></label>
+      <label class="field"><small>Телефон или Telegram</small><input name="contact" required></label>
+      <label class="field"><small id="qlabel">Кого или что нужно найти</small><textarea name="text" rows="3"></textarea></label>
+      <button class="send" type="submit">Отправить анонимно</button>
+      <p class="anon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Данные видит только ведущий специалист</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 «Ориентир». Демо-сайт, фото: Unsplash</span><span class="mono">Лицензия частного детектива № 000000 · ИНН 0000000000</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>
